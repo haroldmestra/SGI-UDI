@@ -405,6 +405,20 @@
             color: #c4b5fd;
         }
 
+        .inactive-bw {
+            background: rgba(37, 48, 69, .4) !important;
+            border: 1px dashed rgba(84, 100, 120, .5) !important;
+            color: #546478 !important;
+            opacity: 0.6;
+            filter: grayscale(100%);
+        }
+
+        .inactive-bw .gt {
+            background: rgba(84, 100, 120, .2);
+            color: #546478;
+            border-color: transparent;
+        }
+
         .gt {
             background: rgba(245, 158, 11, .14);
             color: #fcd34d;
@@ -567,6 +581,12 @@
 
         .fi::placeholder {
             color: #546478;
+        }
+
+        .fi:disabled {
+            opacity: .5;
+            cursor: not-allowed;
+            background: #07090f;
         }
 
         .ot {
@@ -961,6 +981,46 @@
             border-bottom-color: #1a2332 !important;
         }
 
+        /* --- CSS para el Calendario Personalizado --- */
+        .custom-cal {
+            position: fixed;
+            z-index: 3000;
+            background: #1a2332;
+            border: 1px solid #253045;
+            border-radius: 12px;
+            padding: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            width: 280px;
+        }
+
+        .cal-day {
+            padding: 6px 0;
+            border-radius: 6px;
+            font-size: 12px;
+            color: #546478;
+            cursor: not-allowed;
+            text-align: center;
+        }
+
+        .cal-day.empty {
+            visibility: hidden;
+        }
+
+        .cal-day.enabled {
+            color: #e8edf5;
+            cursor: pointer;
+        }
+
+        .cal-day.enabled:hover {
+            background: rgba(16, 185, 129, .2);
+        }
+
+        .cal-day.selected {
+            background: #10b981;
+            color: #fff !important;
+            font-weight: bold;
+        }
+
         @media print {
             body * {
                 visibility: hidden;
@@ -1042,7 +1102,8 @@
             <div class="text-center mb-8">
                 <div
                     class="w-14 h-14 mx-auto mb-3 rounded-2xl bg-gradient-to-br from-primary to-primaryDark flex items-center justify-center shadow-lg shadow-primary/20">
-                    <i class="fas fa-cubes text-xl text-white"></i></div>
+                    <i class="fas fa-cubes text-xl text-white"></i>
+                </div>
                 <h1 class="text-2xl font-bold text-textMain tracking-tight">Sistema de Gestion</h1>
                 <p class="text-textSec mt-1.5 text-sm">Inventario y Control de Laboratorios</p>
             </div>
@@ -1052,7 +1113,8 @@
                     class="w-full p-4 rounded-xl border-2 border-border hover:border-primary transition-all flex items-center gap-4 group cursor-pointer bg-transparent">
                     <div
                         class="w-12 h-12 rounded-xl bg-gradient-to-br from-primary/20 to-primary/5 flex items-center justify-center group-hover:from-primary/30 transition-all">
-                        <i class="fas fa-user-tie text-primary text-lg"></i></div>
+                        <i class="fas fa-user-tie text-primary text-lg"></i>
+                    </div>
                     <div class="text-left flex-1">
                         <p class="font-display font-semibold text-textMain">Ingeniera</p>
                         <p class="text-xs text-textMuted">Acceso completo</p>
@@ -1063,7 +1125,8 @@
                     class="w-full p-4 rounded-xl border-2 border-border hover:border-accent transition-all flex items-center gap-4 group cursor-pointer bg-transparent">
                     <div
                         class="w-12 h-12 rounded-xl bg-gradient-to-br from-accent/20 to-accent/5 flex items-center justify-center group-hover:from-accent/30 transition-all">
-                        <i class="fas fa-user-check text-accent text-lg"></i></div>
+                        <i class="fas fa-user-check text-accent text-lg"></i>
+                    </div>
                     <div class="text-left flex-1">
                         <p class="font-display font-semibold text-textMain">Auxiliar</p>
                         <p class="text-xs text-textMuted">Verificacion y observaciones</p>
@@ -1080,15 +1143,17 @@
             <div class="flex items-center gap-3">
                 <div
                     class="w-9 h-9 rounded-xl bg-gradient-to-br from-primary to-primaryDark flex items-center justify-center shadow-lg shadow-primary/20">
-                    <i class="fas fa-cubes text-sm text-white"></i></div>
+                    <i class="fas fa-cubes text-sm text-white"></i>
+                </div>
                 <div>
                     <h2 class="font-display font-bold text-sm text-textMain">SGI</h2>
                     <p class="text-[10px] text-textMuted">UDi</p>
                 </div>
             </div>
             <button id="btnCloseSb"
-                class="w-8 h-8 rounded-lg border border-border flex items-center justify-center text-textMuted hover:text-textMain bg-transparent cursor-pointer"><i
-                    class="fas fa-xmark text-sm"></i></button>
+                class="w-8 h-8 rounded-lg border border-border flex items-center justify-center text-textMuted hover:text-textMain bg-transparent cursor-pointer">
+                <i class="fas fa-xmark text-sm"></i>
+            </button>
         </div>
         <nav id="sbNav" class="flex-1 py-3 px-3 space-y-0.5 overflow-y-auto"></nav>
         <div class="p-4 border-t border-border">
@@ -1097,9 +1162,11 @@
                 <div class="flex-1 min-w-0">
                     <p id="uNm" class="text-sm font-medium text-textMain truncate"></p>
                     <p id="uRl" class="text-[11px] text-textMuted"></p>
-                </div><button id="btnLogout"
-                    class="text-textMuted hover:text-danger transition-colors bg-transparent border-none cursor-pointer"><i
-                        class="fas fa-right-from-bracket text-sm"></i></button>
+                </div>
+                <button id="btnLogout"
+                    class="text-textMuted hover:text-danger transition-colors bg-transparent border-none cursor-pointer">
+                    <i class="fas fa-right-from-bracket text-sm"></i>
+                </button>
             </div>
         </div>
     </aside>
@@ -1107,17 +1174,18 @@
         <main class="ma min-h-screen" style="margin-left:248px">
             <header
                 class="sticky top-0 z-20 bg-base/75 backdrop-blur-md border-b border-border px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
-                <div class="flex items-center gap-3 min-w-0"><button id="btnOpenSb" class="hb"><i
-                            class="fas fa-bars"></i></button>
+                <div class="flex items-center gap-3 min-w-0">
+                    <button id="btnOpenSb" class="hb"><i class="fas fa-bars"></i></button>
                     <div class="min-w-0">
                         <h1 id="vTi" class="font-display font-bold text-base sm:text-lg text-textMain truncate">
                             Dashboard</h1>
                         <p id="vSu" class="text-xs text-textMuted truncate hidden sm:block">Resumen general</p>
                     </div>
                 </div>
-                <div class="flex items-center gap-2 flex-shrink-0"><span id="tBadge"
-                        class="text-xs px-2.5 py-0.5 rounded-full bg-primary/10 text-primary border border-primary/20 font-medium hidden sm:inline-block"></span><span
-                        class="text-xs text-textMuted hidden md:inline-block" id="cDate"></span>
+                <div class="flex items-center gap-2 flex-shrink-0">
+                    <span id="tBadge"
+                        class="text-xs px-2.5 py-0.5 rounded-full bg-primary/10 text-primary border border-primary/20 font-medium hidden sm:inline-block"></span>
+                    <span class="text-xs text-textMuted hidden md:inline-block" id="cDate"></span>
                     <div class="w-2 h-2 rounded-full bg-primary pd flex-shrink-0"></div>
                 </div>
             </header>
@@ -1127,6 +1195,26 @@
     <div id="tc" class="fixed top-4 right-4 z-[3000] space-y-2"
         style="pointer-events:none;max-width:calc(100vw - 2rem)"></div>
     <div id="mc"></div>
+    <!-- Estructura del Calendario Personalizado -->
+    <div id="customCal" class="custom-cal hidden">
+        <div class="flex justify-between items-center mb-3">
+            <button id="calPrev" class="text-textSec hover:text-primary p-1"><i
+                    class="fas fa-chevron-left text-xs"></i></button>
+            <span id="calMonthYear" class="text-sm font-bold text-textMain capitalize"></span>
+            <button id="calNext" class="text-textSec hover:text-primary p-1"><i
+                    class="fas fa-chevron-right text-xs"></i></button>
+        </div>
+        <div class="grid grid-cols-7 gap-1 text-center text-[10px] font-bold text-textMuted mb-2 uppercase">
+            <div>Do</div>
+            <div>Lu</div>
+            <div>Ma</div>
+            <div>Mi</div>
+            <div>Ju</div>
+            <div>Vi</div>
+            <div>Sa</div>
+        </div>
+        <div id="calDays" class="grid grid-cols-7 gap-1 text-center"></div>
+    </div>
     <script>
         var CU = null, CV = 'dashboard', APP = false, _eqTab = 'pc', _EQ = null, HL = null, DCI = null, SFT = '', SFS = '', NX;
         var CD = [], DD = [], MD = [];
@@ -1145,53 +1233,204 @@
         var DNAMES = ['Domingo', 'Lunes', 'Martes', 'Miercoles', 'Jueves', 'Viernes', 'Sabado'];
         var SEL_CARD = null, SEL_CELL = null, CLIPBOARD = null;
         var html5QrCode = null;
+        var calTargetInput = null;
+        var calAllowedDayIdx = -1;
+        var calCurrentDate = new Date();
 
         function Toast(m, t) {
-            t = t || 'success'; var c = document.getElementById('tc');
-            var cls = { success: 'border-l-4 border-l-primary bg-primary/10 text-primary', error: 'border-l-4 border-l-danger bg-danger/10 text-danger', warning: 'border-l-4 border-l-accent bg-accent/10 text-accent', info: 'border-l-4 border-l-info bg-info/10 text-info' };
-            var ico = { success: 'fa-check-circle', error: 'fa-exclamation-circle', warning: 'fa-exclamation-triangle', info: 'fa-info-circle' };
+            t = t || 'success';
+            var c = document.getElementById('tc');
+            var cls = {
+                success: 'border-l-4 border-l-primary bg-primary/10 text-primary',
+                error: 'border-l-4 border-l-danger bg-danger/10 text-danger',
+                warning: 'border-l-4 border-l-accent bg-accent/10 text-accent',
+                info: 'border-l-4 border-l-info bg-info/10 text-info'
+            };
+            var ico = {
+                success: 'fa-check-circle',
+                error: 'fa-exclamation-circle',
+                warning: 'fa-exclamation-triangle',
+                info: 'fa-info-circle'
+            };
             var el = document.createElement('div'); el.style.pointerEvents = 'auto';
             el.className = 'toast flex items-center gap-3 px-4 py-3 rounded-xl ' + cls[t] + ' text-sm font-medium shadow-lg';
             el.innerHTML = '<i class="fas ' + ico[t] + ' flex-shrink-0"></i><span>' + m + '</span>';
-            c.appendChild(el); setTimeout(function () { if (el.parentNode) el.remove() }, 3300)
+            c.appendChild(el);
+            setTimeout(function () {
+                if (el.parentNode) el.remove()
+            }, 3300)
         }
-        function E(s) { var d = document.createElement('div'); d.textContent = s; return d.innerHTML }
-        function CM(id) { var e = document.getElementById(id); if (e) e.classList.remove('sh') }
+        function E(s) {
+            var d = document.createElement('div');
+            d.textContent = s;
+            return d.innerHTML
+        }
+        function CM(id) {
+            var e = document.getElementById(id);
+            if (e) e.classList.remove('sh')
+        }
         function CMod(id, html) {
-            var c = document.getElementById('mc'), x = document.getElementById(id);
+            var c = document.getElementById('mc'),
+                x = document.getElementById(id);
             if (x) x.remove();
-            var d = document.createElement('div'); d.id = id; d.className = 'mo';
+            var d = document.createElement('div');
+            d.id = id; d.className = 'mo';
             d.innerHTML = '<div class="mc2 gc rounded-2xl p-5 sm:p-6 max-w-2xl mx-auto">' + html + '</div>';
             c.appendChild(d);
             d.addEventListener('click', function (e) { if (e.target === d) CM(id) });
             d.classList.add('sh'); return d
         }
-        function mcl(id) { return '<button class="mx text-textMuted hover:text-textMain bg-transparent border-none cursor-pointer text-lg"><i class="fas fa-xmark"></i></button>' }
-        function SBS(s) { var cls = { 'Operativo': 'so', 'En mantenimiento': 'smn', 'Danado': 'sda' }; return '<span class="' + (cls[s] || '') + ' text-xs px-2 py-0.5 rounded-full">' + s + '</span>' }
-        function TN() { return DNAMES[new Date().getDay()] }
-        function H2M(h) { var p = h.match(/(\d+):(\d+)\s*(a\.m\.|p\.m\.)/); if (!p) return 9999; var r = parseInt(p[1]), m = parseInt(p[2]); if (p[3] === 'p.m.' && r !== 12) r += 12; if (p[3] === 'a.m.' && r === 12) r = 0; return r * 60 + m }
-        function HC(la, dy, hr, ex) { for (var i = 0; i < CD.length; i++) { var c = CD[i]; if (c.l === la && c.d === dy && c.h === hr && c.id !== ex) return true } return false }
-        function FC(id) { for (var i = 0; i < CD.length; i++)if (CD[i].id === id) return CD[i]; return null }
-        function GC(t) { return { lab: 'cl', tech: 'ct2', biblio: 'cb', other: 'co' }[t] || 'co' }
-        function LO2() { return LABS.map(function (l) { return '<option>' + l + '</option>' }).join('') }
-        function HO2() { return HRS.map(function (h) { return '<option>' + h + '</option>' }).join('') }
-        function DO2() { return DAYS.map(function (d) { return '<option>' + d + '</option>' }).join('') }
-        function TO2(s) { return ['lab', 'tech', 'biblio', 'other'].map(function (t) { return '<option value="' + t + '"' + (t === s ? ' selected' : '') + '>' + { lab: 'Laboratorio', tech: 'Tecnologia', biblio: 'Biblioteca', other: 'Otro' }[t] + '</option>' }).join('') }
-        function openSb() { document.getElementById('sidebar').classList.add('open'); document.getElementById('sbOverlay').classList.add('vis'); document.body.classList.add('so') }
-        function closeSb() { document.getElementById('sidebar').classList.remove('open'); document.getElementById('sbOverlay').classList.remove('vis'); document.body.classList.remove('so') }
-        function BSB() {
-            var items = [{ v: 'dashboard', i: 'fa-th-large', l: 'Dashboard' }, { v: 'inventario', i: 'fa-desktop', l: 'Inventario' }, { v: 'horarios', i: 'fa-calendar-alt', l: 'Horarios' }, { v: 'clases', i: 'fa-chalkboard-user', l: 'Clases' }, { dv: 1, t: 'Academicos' }, { v: 'docentes', i: 'fa-user-tie', l: 'Docentes' }, { v: 'materias', i: 'fa-book-open', l: 'Materias' }, { v: 'docmateria', i: 'fa-link', l: 'Doc. x Materia' }, { dv: 1, t: 'Reportes' }, { v: 'reservacion', i: 'fa-file-contract', l: 'Reservacion' }];
-            var h = ''; items.forEach(function (it) { if (it.dv) { h += '<div class="sdiv">' + it.t + '</div>'; return } h += '<button type="button" class="sb" data-v="' + it.v + '"><i class="fas ' + it.i + '"></i><span>' + it.l + '</span></button>' });
-            document.getElementById('sbNav').innerHTML = h;
-            document.querySelectorAll('#sbNav .sb').forEach(function (b) { b.addEventListener('click', function () { SV(b.getAttribute('data-v')); closeSb() }) })
+        function mcl(id) {
+            return '<button class="mx text-textMuted hover:text-textMain bg-transparent border-none cursor-pointer text-lg"><i class="fas fa-xmark"></i></button>'
         }
-        var VT = { dashboard: ['Dashboard', 'Resumen general'], inventario: ['Inventario', 'Equipos PC y monitores'], horarios: ['Horarios', 'Horarios por laboratorio'], clases: ['Clases', 'Clases programadas'], docentes: ['Docentes', 'Gestion de docentes'], materias: ['Materias', 'Gestion de materias'], docmateria: ['Doc. x Materia', 'Busqueda cruzada'], reservacion: ['Reservacion', 'Tabla mensual'] };
+        function SBS(s) {
+            var cls = {
+                'Operativo': 'so', 'En mantenimiento': 'smn', 'Danado': 'sda'
+            };
+            return '<span class="' + (cls[s] || '') + ' text-xs px-2 py-0.5 rounded-full">' + s + '</span>'
+        }
+        function TN() {
+            return DNAMES[new Date().getDay()]
+        }
+        function H2M(h) {
+            var p = h.match(/(\d+):(\d+)\s*(a\.m\.|p\.m\.)/);
+            if (!p) return 9999;
+            var r = parseInt(p[1]),
+                m = parseInt(p[2]);
+            if (p[3] === 'p.m.' && r !== 12) r += 12;
+            if (p[3] === 'a.m.' && r === 12) r = 0;
+            return r * 60 + m
+        }
+        function getMondayDate(d) {
+            d = new Date(d);
+            var day = d.getDay() || 7;
+            if (day !== 1) d.setHours(-24 * (day - 1));
+            d.setHours(0, 0, 0, 0);
+            return d;
+        }
+        function isClassActiveThisWeek(c) {
+            if (!c.bw) return true;
+            if (!c.bwStart) return true;
+            var nowMonday = getMondayDate(new Date());
+            var startMonday = getMondayDate(c.bwStart);
+            var diffTime = nowMonday - startMonday;
+            var diffDays = Math.round(diffTime / (1000 * 60 * 60 * 24));
+            var diffWeeks = Math.floor(diffDays / 7);
+            if (diffWeeks < 0) return false;
+            return diffWeeks % 2 === 0;
+        }
+        function HC(la, dy, hr, ex) {
+            var exClass = ex ? FC(ex) : null;
+            for (var i = 0; i < CD.length; i++) {
+                var c = CD[i];
+                if (c.l === la && c.d === dy && c.h === hr && c.id !== ex) {
+                    if (c.bw && exClass && exClass.bw) {
+                        if (isClassActiveThisWeek(c) === isClassActiveThisWeek(exClass)) return true;
+                    } else {
+                        return true;
+                    }
+                }
+            }
+            return false;
+        }
+
+        function FC(id) {
+            for (var i = 0; i < CD.length; i++)
+                if (CD[i].id === id) return CD[i];
+            return null
+        }
+        function GC(t) {
+            return {
+                lab: 'cl', tech: 'ct2', biblio: 'cb', other: 'co'
+            }
+            [t] || 'co'
+        }
+        function LO2() {
+            return LABS.map(function (l) {
+                return '<option>' + l + '</option>'
+            })
+                .join('')
+        }
+        function HO2() {
+            return HRS.map(function (h) {
+                return '<option>' + h + '</option>'
+            })
+                .join('')
+        }
+        function DO2() {
+            return DAYS.map(function (d) {
+                return '<option>' + d + '</option>'
+            })
+                .join('')
+        }
+        function TO2(s) {
+            return ['lab', 'tech', 'biblio', 'other'].map(function (t) {
+                return '<option value="' + t + '"' + (t === s ? ' selected' : '') + '>' +
+                    {
+                        lab: 'Laboratorio',
+                        tech: 'Tecnologia',
+                        biblio: 'Biblioteca',
+                        other: 'Otro'
+                    }[t] + '</option>'
+            })
+                .join('')
+        }
+        function openSb() {
+            document.getElementById('sidebar').classList.add('open'); document.getElementById('sbOverlay').classList.add('vis'); document.body.classList.add('so')
+        }
+        function closeSb() {
+            document.getElementById('sidebar').classList.remove('open'); document.getElementById('sbOverlay').classList.remove('vis'); document.body.classList.remove('so')
+        }
+        function BSB() {
+            var items = [
+                { v: 'dashboard', i: 'fa-th-large', l: 'Dashboard' },
+                { v: 'inventario', i: 'fa-desktop', l: 'Inventario' },
+                { v: 'horarios', i: 'fa-calendar-alt', l: 'Horarios' },
+                { v: 'clases', i: 'fa-chalkboard-user', l: 'Clases' },
+                { dv: 1, t: 'Academicos' },
+                { v: 'docentes', i: 'fa-user-tie', l: 'Docentes' },
+                { v: 'materias', i: 'fa-book-open', l: 'Materias' },
+                { v: 'docmateria', i: 'fa-link', l: 'Doc. x Materia' },
+                { dv: 1, t: 'Reportes' }, {
+                    v: 'reservacion', i: 'fa-file-contract', l: 'Reservacion'
+                }];
+            var h = '';
+            items.forEach(function (it) {
+                if (it.dv) {
+                    h += '<div class="sdiv">' + it.t + '</div>';
+                    return
+                }
+                h += '<button type="button" class="sb" data-v="' + it.v + '"><i class="fas ' + it.i + '"></i><span>' + it.l + '</span></button>'
+            });
+            document.getElementById('sbNav').innerHTML = h;
+            document.querySelectorAll('#sbNav .sb').forEach(function (b) {
+                b.addEventListener('click', function () {
+                    SV(b.getAttribute('data-v'));
+                    closeSb()
+                })
+            })
+        }
+        var VT = {
+            dashboard: ['Dashboard', 'Resumen general'],
+            inventario: ['Inventario', 'Equipos PC y monitores'],
+            horarios: ['Horarios', 'Horarios por laboratorio'],
+            clases: ['Clases', 'Clases programadas'],
+            docentes: ['Docentes', 'Gestion de docentes'],
+            materias: ['Materias', 'Gestion de materias'],
+            docmateria: ['Doc. x Materia', 'Busqueda cruzada'], reservacion: ['Reservacion', 'Tabla mensual']
+        };
         function SV(v) {
             if (typeof stopQRScanner === 'function') stopQRScanner();
+            closeCustomDatePicker();
             CV = v;
-            document.querySelectorAll('#sbNav .sb').forEach(function (b) { b.classList.toggle('act', b.getAttribute('data-v') === v) });
-            if (VT[v]) { document.getElementById('vTi').textContent = VT[v][0]; document.getElementById('vSu').textContent = VT[v][1] }
-            var ct = document.getElementById('vc'); ct.innerHTML = '';
+            document.querySelectorAll('#sbNav .sb').forEach(function (b) {
+                b.classList.toggle('act', b.getAttribute('data-v') === v)
+            });
+            if (VT[v]) {
+                document.getElementById('vTi').textContent = VT[v][0]; document.getElementById('vSu').textContent = VT[v][1]
+            }
+            var ct = document.getElementById('vc');
+            ct.innerHTML = '';
             if (typeof _Views[v] === 'function') _Views[v](ct);
             else ct.innerHTML = '<div class="gc rounded-xl p-8 text-center"><p class="text-textMuted">Seccion en desarrollo</p></div>'
         }
@@ -1200,16 +1439,24 @@
                 CU = { role: role };
                 document.getElementById('loginScreen').style.display = 'none';
                 document.getElementById('app').style.display = 'block';
-                var a = document.getElementById('uAv'), n = document.getElementById('uNm'), r = document.getElementById('uRl');
+                var a = document.getElementById('uAv'),
+                    n = document.getElementById('uNm'),
+                    r = document.getElementById('uRl');
                 if (role === 'ingeniera') {
                     a.className = 'w-9 h-9 rounded-full bg-gradient-to-br from-primary to-primaryDark flex items-center justify-center text-sm font-bold text-white';
-                    a.textContent = 'SV'; n.textContent = 'Ing. Sandra Vega'; r.textContent = 'Ingeniera'
-                } else {
+                    a.textContent = 'SV';
+                    n.textContent = 'Ing. Sandra Vega';
+                    r.textContent = 'Ingeniera'
+                }
+                else {
                     a.className = 'w-9 h-9 rounded-full bg-gradient-to-br from-accent to-accentDark flex items-center justify-center text-sm font-bold text-white';
-                    a.textContent = 'AX'; n.textContent = 'Auxiliar'; r.textContent = 'Auxiliar'
+                    a.textContent = 'AX';
+                    n.textContent = 'Auxiliar';
+                    r.textContent = 'Auxiliar'
                 }
                 var el = document.getElementById('cDate');
-                if (el) el.textContent = new Date().toLocaleDateString('es-ES', { year: 'numeric', month: 'long', day: 'numeric' });
+                if (el) el.textContent = new Date().toLocaleDateString('es-ES',
+                    { year: 'numeric', month: 'long', day: 'numeric' });
                 var bg = document.getElementById('tBadge');
                 if (bg) bg.textContent = DNAMES[new Date().getDay()];
                 BSB(); SV('dashboard');
@@ -1219,8 +1466,10 @@
                 document.getElementById('sbOverlay').addEventListener('click', closeSb);
                 document.addEventListener('keydown', function (ev) {
                     if (ev.key === 'Escape') {
-                        document.querySelectorAll('.mo.sh').forEach(function (m) { m.classList.remove('sh') });
-                        var dr = document.getElementById('sDrp'); if (dr) dr.classList.remove('sh'); closeSb();
+                        document.querySelectorAll('.mo.sh').forEach(function (m) {
+                            m.classList.remove('sh')
+                        });
+                        var dr = document.getElementById('sDrp'); if (dr) dr.classList.remove('sh'); closeSb(); closeCustomDatePicker();
                     }
                     if (ev.ctrlKey || ev.metaKey) {
                         var tag = (ev.target.tagName || '').toLowerCase();
@@ -1238,8 +1487,12 @@
                     }
                 });
                 document.addEventListener('mousedown', function (ev) {
-                    if (!ev.target.closest('.cc') && !ev.target.closest('.sc') && !ev.target.closest('#ctxMenu') && !ev.target.closest('.mo')) {
+                    if (!ev.target.closest('.cc') && !ev.target.closest('.sc') && !ev.target.closest('#ctxMenu') && !ev.target.closest('.mo') && !ev.target.closest('#customCal')) {
                         deselectAll();
+                    }
+                    var cal = document.getElementById('customCal');
+                    if (cal && !cal.classList.contains('hidden') && !cal.contains(ev.target) && ev.target !== calTargetInput && !ev.target.classList.contains('fa-calendar')) {
+                        closeCustomDatePicker();
                     }
                 });
                 window.addEventListener('resize', function () {
@@ -1257,7 +1510,7 @@
         function pasteClass() {
             if (!CLIPBOARD || !SEL_CELL) return;
             var newL = SEL_CELL.l, newD = SEL_CELL.d, newH = CLIPBOARD.h, newId = NX++;
-            CD.push({ id: newId, n: CLIPBOARD.n, g: CLIPBOARD.g, p: CLIPBOARD.p, s: CLIPBOARD.s, pr: CLIPBOARD.pr ? CLIPBOARD.pr.slice() : [], t: CLIPBOARD.t, l: newL, d: newD, h: newH });
+            CD.push({ id: newId, n: CLIPBOARD.n, g: CLIPBOARD.g, p: CLIPBOARD.p, s: CLIPBOARD.s, pr: CLIPBOARD.pr ? CLIPBOARD.pr.slice() : [], t: CLIPBOARD.t, l: newL, d: newD, h: newH, bw: CLIPBOARD.bw, bwStart: CLIPBOARD.bwStart });
             saveData(); RSG(); ULB();
             if (HC(newL, newD, newH, newId)) { Toast('Conflicto de horario! Clase pegada en rojo. Muévela a un espacio libre.', 'error'); }
             else { Toast('Clase pegada exitosamente.'); }
@@ -1334,19 +1587,128 @@
         function GI(lab) { SV('inventario'); setTimeout(function () { var s = document.getElementById('fLab'); if (s) { s.value = lab; if (typeof RIB === 'function') RIB() } }, 10) }
         function FST(nm) { SFT = nm; SFS = ''; SV('horarios') }
 
+        // Funciones del Calendario Personalizado
+        function formatDateDisplay(dateStr) {
+            if (!dateStr) return '';
+            var p = dateStr.split('-');
+            return p[2] + '/' + p[1] + '/' + p[0];
+        }
+        function openCustomDatePicker(input, allowedDayName) {
+            calTargetInput = input;
+            calAllowedDayIdx = DNAMES.indexOf(allowedDayName);
+
+            if (input.dataset.val) {
+                var parts = input.dataset.val.split('-');
+                calCurrentDate = new Date(parts[0], parts[1] - 1, parts[2]);
+            } else {
+                calCurrentDate = new Date();
+            }
+
+            var cal = document.getElementById('customCal');
+            cal.classList.remove('hidden');
+
+            var rect = input.getBoundingClientRect();
+            var calHeight = cal.offsetHeight;
+            var calWidth = cal.offsetWidth;
+
+            var topPos = rect.top - calHeight - 5;
+            if (topPos < 10) {
+                topPos = rect.bottom + 5;
+            }
+
+            var leftPos = rect.left;
+            if (leftPos + calWidth > window.innerWidth - 10) {
+                leftPos = window.innerWidth - calWidth - 10;
+            }
+            if (leftPos < 10) leftPos = 10;
+
+            cal.style.top = topPos + 'px';
+            cal.style.left = leftPos + 'px';
+
+            renderCalendar();
+        }
+        function closeCustomDatePicker() {
+            var cal = document.getElementById('customCal');
+            if (cal) cal.classList.add('hidden');
+        }
+        function renderCalendar() {
+            var monthYearEl = document.getElementById('calMonthYear');
+            var daysEl = document.getElementById('calDays');
+
+            monthYearEl.textContent = calCurrentDate.toLocaleDateString('es-ES', { month: 'long', year: 'numeric' });
+            daysEl.innerHTML = '';
+
+            var year = calCurrentDate.getFullYear();
+            var month = calCurrentDate.getMonth();
+            var firstDay = new Date(year, month, 1).getDay();
+            var daysInMonth = new Date(year, month + 1, 0).getDate();
+
+            for (var i = 0; i < firstDay; i++) {
+                var empty = document.createElement('div');
+                empty.className = 'cal-day empty';
+                daysEl.appendChild(empty);
+            }
+
+            for (var d = 1; d <= daysInMonth; d++) {
+                var dayDiv = document.createElement('div');
+                dayDiv.className = 'cal-day';
+                dayDiv.textContent = d;
+
+                var loopDate = new Date(year, month, d);
+                if (loopDate.getDay() === calAllowedDayIdx) {
+                    dayDiv.classList.add('enabled');
+                    if (calTargetInput.dataset.val) {
+                        var parts = calTargetInput.dataset.val.split('-');
+                        if (parseInt(parts[0]) === year && parseInt(parts[1]) === month + 1 && parseInt(parts[2]) === d) {
+                            dayDiv.classList.add('selected');
+                        }
+                    }
+                    dayDiv.addEventListener('click', function (e) {
+                        var selectedDay = parseInt(e.target.textContent);
+                        var formattedDate = year + '-' + String(month + 1).padStart(2, '0') + '-' + String(selectedDay).padStart(2, '0');
+                        calTargetInput.dataset.val = formattedDate;
+                        calTargetInput.value = formatDateDisplay(formattedDate);
+                        closeCustomDatePicker();
+                    });
+                } else {
+                    dayDiv.classList.add('disabled');
+                }
+                daysEl.appendChild(dayDiv);
+            }
+        }
+        document.getElementById('calPrev').addEventListener('click', function () {
+            calCurrentDate.setMonth(calCurrentDate.getMonth() - 1);
+            renderCalendar();
+        });
+        document.getElementById('calNext').addEventListener('click', function () {
+            calCurrentDate.setMonth(calCurrentDate.getMonth() + 1);
+            renderCalendar();
+        });
+
         function cardHTML(c, isTop) {
             var prList = c.pr && c.pr.length > 0 ? c.pr.join(', ') : '';
-            var isConf = CD.some(function (x) { return x.l === c.l && x.d === c.d && x.h === c.h && x.id !== c.id; });
+            var isConf = CD.some(function (x) {
+                if (x.l === c.l && x.d === c.d && x.h === c.h && x.id !== c.id) {
+                    if (c.bw && x.bw) {
+                        return isClassActiveThisWeek(c) === isClassActiveThisWeek(x);
+                    }
+                    return true;
+                }
+                return false;
+            });
             var confClass = isConf ? ' conflict-card' : '';
             var topClass = isTop ? ' cc-top' : '';
+            var isActive = isClassActiveThisWeek(c);
+            var inactiveClass = !isActive ? ' inactive-bw' : '';
             var studHTML = (c.s && c.s > 0) ? '<div style="display:flex;align-items:center;gap:8px"><i class="fas fa-users" style="color:#f59e0b;font-size:11px;width:14px;text-align:center"></i><span style="font-size:11px;color:#8899ab">Estudiantes: <span style="color:#e8edf5">' + c.s + '</span></span></div>' : '';
             var progHTML = prList ? '<div style="display:flex;align-items:flex-start;gap:8px"><i class="fas fa-laptop-code" style="color:#06b6d4;font-size:11px;width:14px;text-align:center;margin-top:1px"></i><span style="font-size:11px;color:#8899ab">Programas: <span style="color:#e8edf5">' + E(prList) + '</span></span></div>' : '';
-            var tt = '<div class="tt"><div style="background:#1a2332;border:1px solid #253045;border-radius:12px;padding:12px;box-shadow:0 12px 40px rgba(0,0,0,.5)"><p style="font-family:Space Grotesk;font-weight:700;color:#e8edf5;font-size:13px;margin-bottom:8px">' + c.n + '</p><div style="display:flex;flex-direction:column;gap:5px"><div style="display:flex;align-items:center;gap:8px"><i class="fas fa-user" style="color:#10b981;font-size:11px;width:14px;text-align:center"></i><span style="font-size:11px;color:#8899ab">Profesor: <span style="color:#e8edf5">' + c.p + '</span></span></div>' + studHTML + progHTML + '</div></div></div>';
+            var bwHTML = c.bw ? '<div style="display:flex;align-items:center;gap:8px"><i class="fas fa-calendar-week" style="color:#f59e0b;font-size:11px;width:14px;text-align:center"></i><span style="font-size:11px;color:#8899ab">Quincenal (Inicio: ' + formatDateDisplay(c.bwStart) + ')</span></div>' : '';
+            var inactiveMsg = !isActive ? '<div style="color:#f87171;font-size:10px;margin-top:4px;font-weight:bold;"><i class="fas fa-eye-slash"></i> Inactiva esta semana</div>' : '';
+            var tt = '<div class="tt"><div style="background:#1a2332;border:1px solid #253045;border-radius:12px;padding:12px;box-shadow:0 12px 40px rgba(0,0,0,.5)"><p style="font-family:Space Grotesk;font-weight:700;color:#e8edf5;font-size:13px;margin-bottom:8px">' + c.n + (c.bw ? ' <span style="font-size:10px;color:#f59e0b">(Quincenal)</span>' : '') + '</p><div style="display:flex;flex-direction:column;gap:5px"><div style="display:flex;align-items:center;gap:8px"><i class="fas fa-user" style="color:#10b981;font-size:11px;width:14px;text-align:center"></i><span style="font-size:11px;color:#8899ab">Profesor: <span style="color:#e8edf5">' + c.p + '</span></span></div>' + studHTML + progHTML + bwHTML + inactiveMsg + '</div></div></div>';
             var labText = HL ? '' : '<span style="color:' + LC[c.l].d + ';font-weight:700;font-size:9px;">' + c.l + '</span>';
             var timeGrp = '<div style="display:flex;align-items:center;gap:4px;margin-bottom:3px"><i class="fas fa-grip-vertical" style="font-size:8px;opacity:.4"></i><span style="font-size:13px;font-weight:700;">' + c.h + '</span>' + (c.g ? '<span class="gt" style="font-size:8px;">' + c.g + '</span>' : '') + labText + '</div>';
-            return '<div class="cc ' + GC(c.t) + confClass + topClass + ' rounded-lg mb-1 w-full" draggable="true" data-ci="' + c.id + '"><div class="rounded-md px-1.5 sm:px-2 py-1" style="font-size:11px;font-weight:500">' + timeGrp + '<div class="truncate">' + c.n + '</div></div>' + tt + '</div>';
+            return '<div class="cc ' + GC(c.t) + confClass + topClass + inactiveClass + ' rounded-lg mb-1 w-full" draggable="true" data-ci="' + c.id + '"><div class="rounded-md px-1.5 sm:px-2 py-1" style="font-size:11px;font-weight:500">' + timeGrp + '<div class="truncate">' + c.n + '</div></div>' + tt + '</div>';
         }
-
         function RDD(ct) {
             var ls = {}; LABSEQ.forEach(function (l) { ls[l] = { pc: 0, mon: 0, pcO: 0, monO: 0, pcP: 0, monP: 0, pcD: 0, monD: 0 } });
             loadEq(); _EQ.forEach(function (e) { var s = ls[e.lab]; if (!s) return; if (e.tipo === 'pc') { s.pc++; if (e.estado === 'Operativo') s.pcO++; else if (e.estado === 'En mantenimiento') s.pcP++; else if (e.estado === 'Danado') s.pcD++ } else { s.mon++; if (e.estado === 'Operativo') s.monO++; else if (e.estado === 'En mantenimiento') s.monP++; else if (e.estado === 'Danado') s.monD++ } });
@@ -1359,16 +1721,13 @@
             ct.querySelectorAll('[data-lab]').forEach(function (el) { el.addEventListener('click', function () { GI(el.getAttribute('data-lab')) }) });
             ct.querySelectorAll('[data-prof]').forEach(function (el) { el.addEventListener('click', function () { FST(el.getAttribute('data-prof')) }) })
         }
-
         function RI(ct) {
             loadEq(); if (typeof stopQRScanner === 'function') stopQRScanner();
             var ie = CU && CU.role === 'ingeniera', isAux = CU && CU.role === 'auxiliar';
             ct.innerHTML = '<div class="flex flex-wrap items-center gap-2 mb-3"><button class="tab act" id="tPC"><i class="fas fa-desktop mr-1"></i>PC de Torre</button><button class="tab" id="tMon"><i class="fas fa-tv mr-1"></i>Monitores</button><button class="tab" id="tQR"><i class="fas fa-qrcode mr-1"></i>Escaner QR</button></div><div id="invTableContainer" class="gc rounded-tl-none rounded-xl p-4 border border-t-primary/30"><div class="flex flex-wrap items-center gap-2 mb-4"><div class="relative flex-1 min-w-[200px] max-w-xs"><i class="fas fa-search absolute left-3 top-1/2 -translate-y-1/2 text-textMuted text-xs"></i><input id="fInv" class="fi w-full rounded-lg pl-9 pr-3 py-2 text-sm" placeholder="Buscar inventario..."></div><select id="fLab" class="fi rounded-lg px-3 py-2 text-sm min-w-[110px]"><option value="all">Todos</option>' + LABSEQ.map(function (l) { return '<option>' + l + '</option>' }).join('') + '</select><select id="fEst" class="fi rounded-lg px-3 py-2 text-sm min-w-[140px]"><option value="all">Todos estados</option><option>Operativo</option><option>En mantenimiento</option><option>Danado</option></select>' + (ie ? '<button id="bAE" class="bp text-sm px-3 py-2 rounded-lg flex items-center gap-2 font-medium"><i class="fas fa-plus text-xs"></i> Agregar</button>' : '') + '</div><div class="overflow-x-auto rounded-lg border border-border/50" style="max-height:65vh;overflow-y:auto"><table class="it w-full text-sm" style="min-width:1100px"><thead id="iHead"></thead><tbody id="iBody"></tbody></table></div><div id="iFoot" class="mt-3 text-xs text-textMuted"></div></div><div id="qrContainer" class="gc rounded-tl-none rounded-xl p-4 border border-t-primary/30 hidden text-center"><div class="mb-4"><i class="fas fa-qrcode text-primary text-4xl"></i><h3 class="font-display font-bold text-lg text-textMain mt-2">Escáner de Código QR</h3><p class="text-textSec text-sm">Coloca el código QR del equipo frente a la cámara.</p></div><div id="qrReader" class="max-w-sm mx-auto rounded-lg overflow-hidden border border-border bg-black"></div><div id="qrResult" class="max-w-sm mx-auto mt-4"></div></div>';
-
             document.getElementById('tPC').addEventListener('click', function () { _eqTab = 'pc'; document.getElementById('tPC').classList.add('act'); document.getElementById('tMon').classList.remove('act'); document.getElementById('tQR').classList.remove('act'); document.getElementById('invTableContainer').classList.remove('hidden'); document.getElementById('qrContainer').classList.add('hidden'); stopQRScanner(); RIB() });
             document.getElementById('tMon').addEventListener('click', function () { _eqTab = 'monitor'; document.getElementById('tMon').classList.add('act'); document.getElementById('tPC').classList.remove('act'); document.getElementById('tQR').classList.remove('act'); document.getElementById('invTableContainer').classList.remove('hidden'); document.getElementById('qrContainer').classList.add('hidden'); stopQRScanner(); RIB() });
             document.getElementById('tQR').addEventListener('click', function () { _eqTab = 'qr'; document.getElementById('tQR').classList.add('act'); document.getElementById('tPC').classList.remove('act'); document.getElementById('tMon').classList.remove('act'); document.getElementById('invTableContainer').classList.add('hidden'); document.getElementById('qrContainer').classList.remove('hidden'); startQRScanner() });
-
             document.getElementById('fInv').addEventListener('input', RIB);
             document.getElementById('fLab').addEventListener('change', RIB);
             document.getElementById('fEst').addEventListener('change', RIB);
@@ -1409,7 +1768,6 @@
             bd.querySelectorAll('[data-oi]').forEach(function (x) { x.addEventListener('change', function () { _EQ.forEach(function (e) { if (e.id === x.getAttribute('data-oi')) e.obs = x.value }); saveEq(); if (document.getElementById('iBody')) RIB(); Toast('Observacion guardada') }) });
             bd.querySelectorAll('.btn-verify').forEach(function (x) { x.addEventListener('click', function () { var id = x.getAttribute('data-id'); _EQ.forEach(function (e) { if (e.id === id) { e.verificado = !e.verificado } }); saveEq(); if (document.getElementById('iBody')) RIB(); var status = (function () { var item = _EQ.find(function (i) { return i.id === id }); return item && item.verificado ? 'Verificado' : 'No verificado' })(); Toast('Estado: ' + status, status === 'Verificado' ? 'success' : 'warning') }) })
         }
-
         function startQRScanner() {
             var container = document.getElementById('qrReader');
             if (!container) return;
@@ -1417,29 +1775,18 @@
             document.getElementById('qrResult').innerHTML = '';
             try {
                 html5QrCode = new Html5Qrcode("qrReaderInner");
-                html5QrCode.start(
-                    { facingMode: "environment" },
-                    { fps: 10, qrbox: { width: 250, height: 250 } },
-                    onScanSuccess
-                ).catch(function (err) {
+                html5QrCode.start({ facingMode: "environment" }, { fps: 10, qrbox: { width: 250, height: 250 } }, onScanSuccess).catch(function (err) {
                     Toast('Error al acceder a la cámara: ' + err, 'error');
                 });
             } catch (e) {
                 Toast('Error al iniciar el escáner: ' + e.message, 'error');
             }
         }
-
         function stopQRScanner() {
             if (html5QrCode && html5QrCode.isScanning) {
-                html5QrCode.stop().then(function () {
-                    html5QrCode.clear();
-                    html5QrCode = null;
-                }).catch(function (err) {
-                    console.error(err);
-                });
+                html5QrCode.stop().then(function () { html5QrCode.clear(); html5QrCode = null; }).catch(function (err) { console.error(err); });
             }
         }
-
         function onScanSuccess(decodedText) {
             stopQRScanner();
             var e = _EQ.find(function (x) { return x.numInv === decodedText || x.id === decodedText; });
@@ -1455,19 +1802,14 @@
                         setTimeout(function () { MEE(e.id); }, 200);
                     }, 300);
                 });
-                document.getElementById('qrScanAgain').addEventListener('click', function () {
-                    startQRScanner();
-                });
+                document.getElementById('qrScanAgain').addEventListener('click', function () { startQRScanner(); });
             } else {
                 qrResult.innerHTML = '<div class="gc rounded-lg p-4 mt-4 border border-danger text-left"><p class="text-danger font-bold mb-2 flex items-center gap-2"><i class="fas fa-exclamation-triangle"></i> Equipo no encontrado</p><p class="text-textSec mb-4 text-xs">Código escaneado: <span class="font-mono text-textMain">' + E(decodedText) + '</span></p><p class="text-textSec mb-4 text-sm">¿Deseas agregarlo al inventario?</p><div class="flex flex-col gap-2"><button id="qrAddPC" class="bp px-4 py-2 rounded-lg text-sm w-full">Agregar como PC</button><button id="qrAddMon" class="bi px-4 py-2 rounded-lg text-sm w-full">Agregar como Monitor</button><button id="qrScanAgain" class="bg2 px-4 py-2 rounded-lg text-sm w-full">Escanear otro</button></div></div>';
                 document.getElementById('qrAddPC').addEventListener('click', function () { goToAddEquip(decodedText, 'pc'); });
                 document.getElementById('qrAddMon').addEventListener('click', function () { goToAddEquip(decodedText, 'monitor'); });
-                document.getElementById('qrScanAgain').addEventListener('click', function () {
-                    startQRScanner();
-                });
+                document.getElementById('qrScanAgain').addEventListener('click', function () { startQRScanner(); });
             }
         }
-
         function goToAddEquip(code, tipo) {
             if (tipo === 'pc') document.getElementById('tPC').click();
             else document.getElementById('tMon').click();
@@ -1479,7 +1821,6 @@
                 }, 100);
             }, 300);
         }
-
         function MAE(tipo) {
             var isPC = tipo === 'pc', lo = LABSEQ.map(function (l) { return '<option>' + l + '</option>' }).join(''), eo = '<option>Operativo</option><option>En mantenimiento</option><option>Danado</option>';
             var fm = isPC ? '<div class="space-y-3"><div class="grid grid-cols-3 gap-3"><div><label class="block text-xs text-textSec mb-1">N</label><input type="number" id="aNum" class="fi w-full rounded-lg px-3 py-2 text-sm" min="1"></div><div><label class="block text-xs text-textSec mb-1">Lab</label><select id="aLab" class="fi w-full rounded-lg px-3 py-2 text-sm">' + lo + '</select></div><div><label class="block text-xs text-textSec mb-1">Estado</label><select id="aEst" class="fi w-full rounded-lg px-3 py-2 text-sm">' + eo + '</select></div></div><div class="grid grid-cols-2 gap-3"><div><label class="block text-xs text-textSec mb-1">Marca</label><input id="aMar" class="fi w-full rounded-lg px-3 py-2 text-sm"></div><div><label class="block text-xs text-textSec mb-1">Inventario</label><input id="aInv" class="fi w-full rounded-lg px-3 py-2 text-sm"></div></div><div class="grid grid-cols-2 gap-3"><div><label class="block text-xs text-textSec mb-1">Disco</label><select id="aTD" class="fi w-full rounded-lg px-3 py-2 text-sm"><option>SSD</option><option>HDD</option></select></div><div><label class="block text-xs text-textSec mb-1">Capacidad</label><input id="aCap" class="fi w-full rounded-lg px-3 py-2 text-sm" placeholder="256GB"></div></div><div class="grid grid-cols-2 gap-3"><div><label class="block text-xs text-textSec mb-1">Memoria</label><input id="aMem" class="fi w-full rounded-lg px-3 py-2 text-sm"></div><div><label class="block text-xs text-textSec mb-1">Procesador</label><input id="aProc" class="fi w-full rounded-lg px-3 py-2 text-sm"></div></div><div class="grid grid-cols-3 gap-3"><div><label class="block text-xs text-textSec mb-1">Mouse</label><input id="aMou" class="fi w-full rounded-lg px-3 py-2 text-sm"></div><div><label class="block text-xs text-textSec mb-1">Teclado</label><input id="aTecl" class="fi w-full rounded-lg px-3 py-2 text-sm"></div><div><label class="block text-xs text-textSec mb-1">Monitor</label><input id="aMon" class="fi w-full rounded-lg px-3 py-2 text-sm"></div></div></div>' : '<div class="space-y-3"><div class="grid grid-cols-3 gap-3"><div><label class="block text-xs text-textSec mb-1">N</label><input type="number" id="aNum" class="fi w-full rounded-lg px-3 py-2 text-sm" min="1"></div><div><label class="block text-xs text-textSec mb-1">Lab</label><select id="aLab" class="fi w-full rounded-lg px-3 py-2 text-sm">' + lo + '</select></div><div><label class="block text-xs text-textSec mb-1">Estado</label><select id="aEst" class="fi w-full rounded-lg px-3 py-2 text-sm">' + eo + '</select></div></div><div class="grid grid-cols-2 gap-3"><div><label class="block text-xs text-textSec mb-1">Marca</label><input id="aMar" class="fi w-full rounded-lg px-3 py-2 text-sm"></div><div><label class="block text-xs text-textSec mb-1">Inventario</label><input id="aInv" class="fi w-full rounded-lg px-3 py-2 text-sm"></div></div><div class="grid grid-cols-2 gap-3"><div><label class="block text-xs text-textSec mb-1">Modelo</label><input id="aMod" class="fi w-full rounded-lg px-3 py-2 text-sm"></div><div><label class="block text-xs text-textSec mb-1">Pulgadas</label><input id="aPulg" class="fi w-full rounded-lg px-3 py-2 text-sm" placeholder="24"></div></div></div>';
@@ -1519,7 +1860,7 @@
             var lb = '<div id="lBar" class="flex gap-2 mb-3 overflow-x-auto pb-1">';
             LABS.forEach(function (l) { var c = CD.filter(function (x) { return x.l === l }).length; lb += '<button class="lbb' + (HL === l ? ' act' : '') + '" data-l="' + l + '"><span class="w-2.5 h-2.5 rounded-full flex-shrink-0" style="background:' + LC[l].d + '"></span><span class="text-sm font-medium text-textMain">' + l + '</span><span class="text-xs px-1.5 py-0.5 rounded-full bg-border text-textMuted">' + c + '</span></button>' });
             lb += '</div>';
-            ct.innerHTML = fh + lb + '<div class="flex flex-wrap items-center gap-2 mb-4"><div class="relative flex-1 min-w-[180px] max-w-xs"><i class="fas fa-search absolute left-3 top-1/2 -translate-y-1/2 text-textMuted text-xs"></i><input id="cSrch" class="fi w-full rounded-lg pl-9 pr-3 py-2 text-sm" placeholder="Buscar clases..."><div id="sDrp" class="sd"></div></div><select id="hF" class="fi rounded-lg px-3 py-2 text-sm"><option value="all">Todas horas</option>' + HRS.map(function (h) { return '<option value="' + h + '">' + h + '</option>' }).join('') + '</select><div class="flex gap-2"><button id="bAC" class="bp text-sm px-3 py-2 rounded-lg flex items-center gap-1.5 font-medium"><i class="fas fa-plus text-xs"></i><span class="hidden sm:inline">Anadir</span></button><button id="bRC" class="bd text-sm px-3 py-2 rounded-lg flex items-center gap-1.5 font-medium"><i class="fas fa-minus text-xs"></i><span class="hidden sm:inline">Quitar</span></button></div></div><div class="dh"><i class="fas fa-hand-pointer"></i> Selecciona, arrastra o usa clic derecho. Ctrl+C / Ctrl+V para copiar.</div><div class="rounded-xl overflow-hidden border border-border/50"><div class="overflow-auto" style="max-height: 70vh;"><div id="sGr" class="sgrid"></div></div></div>';
+            ct.innerHTML = fh + lb + '<div class="flex flex-wrap items-center gap-2 mb-4"><div class="relative flex-1 min-w-[180px] max-w-xs"><i class="fas fa-search absolute left-3 top-1/2 -translate-y-1/2 text-textMuted text-xs"></i><input id="cSrch" class="fi w-full rounded-lg pl-9 pr-3 py-2 text-sm" placeholder="Buscar clases..."><div id="sDrp" class="sd"></div></div><select id="hF" class="fi rounded-lg px-3 py-2 text-sm"><option value="all">Todas horas</option>' + HRS.map(function (h) { return '<option value="' + h + '">' + h + '</option>' }).join('') + '</select><div class="flex gap-2"><button id="bAC" class="bp text-sm px-3 py-2 rounded-lg flex items-center gap-1.5 font-medium"><i class="fas fa-plus text-xs"></i><span class="hidden sm:inline">Anadir</span></button><button id="bRC" class="bd text-sm px-3 py-2 rounded-lg flex items-center gap-1.5 font-medium"><i class="fas fa-minus text-xs"></i><span class="hidden sm:inline">Quitar</span></button></div></div><div class="dh"><i class="fas fa-hand-pointer"></i> Selecciona, arrastra o usa clic derecho. Ctrl+C / Ctrl+V para copiar. <span class="ml-2 text-textMuted">(Las clases inactivas esta semana aparecen en gris pero pueden moverse y editarse)</span></div><div class="rounded-xl overflow-hidden border border-border/50"><div class="overflow-auto" style="max-height: 70vh;"><div id="sGr" class="sgrid"></div></div></div>';
             if (hf) { var bcf = document.getElementById('bCF'); if (bcf) bcf.addEventListener('click', CSF) }
             ct.querySelectorAll('.lbb').forEach(function (b) { b.addEventListener('click', function () { HL = HL === b.getAttribute('data-l') ? null : b.getAttribute('data-l'); RSG(); ULB() }) });
             document.getElementById('hF').addEventListener('change', RSG);
@@ -1542,8 +1883,17 @@
                 });
                 displayHours.sort(function (a, b) { return H2M(a) - H2M(b) });
             }
+            var monday = getMondayDate(new Date());
             var h = '<div class="sh">Lab</div>';
-            DAYS.forEach(function (d) { h += '<div class="sh' + (d === td ? ' tc' : '') + '">' + d.substring(0, 3) + (d === td ? ' *' : '') + '</div>' });
+            DAYS.forEach(function (d, idx) {
+                var dayLabel = d.substring(0, 3);
+                if (d !== 'Sabado') {
+                    var dayDate = new Date(monday);
+                    dayDate.setDate(monday.getDate() + idx);
+                    dayLabel += ' ' + dayDate.getDate();
+                }
+                h += '<div class="sh' + (d === td ? ' tc' : '') + '">' + dayLabel + (d === td ? ' *' : '') + '</div>';
+            });
             LABS.forEach(function (la) {
                 var ih = HL === la, show = true;
                 if (hf2) {
@@ -1576,7 +1926,9 @@
                             var classesAtThisTime = classesByHour[hr];
                             if (classesAtThisTime.length > 0) {
                                 var isFirstLab = (la === 'Lab A');
-                                classesAtThisTime.forEach(function (c) { h += cardHTML(c, isFirstLab); });
+                                classesAtThisTime.forEach(function (c) {
+                                    h += cardHTML(c, isFirstLab);
+                                });
                             } else {
                                 h += '<div class="cc rounded-lg mb-1 w-full" style="visibility:hidden;background:transparent;border-color:transparent;"><div class="rounded-md px-1.5 sm:px-2 py-1" style="font-size:11px;font-weight:500"><div style="font-size:8px;opacity:0;font-weight:400;display:flex;align-items:center;gap:4px;margin-bottom:2px"><span>0</span></div><div class="truncate">0</div></div></div>';
                             }
@@ -1597,7 +1949,27 @@
                 var la = cl.getAttribute('data-la'), dy = cl.getAttribute('data-dy');
                 cl.addEventListener('dragover', function (ev) { ev.preventDefault(); cl.classList.remove('dov', 'dcf'); if (DCI) { var c = FC(DCI); if (c && HC(la, dy, c.h, DCI)) cl.classList.add('dcf'); else cl.classList.add('dov') } });
                 cl.addEventListener('dragleave', function () { cl.classList.remove('dov', 'dcf') });
-                cl.addEventListener('drop', function (ev) { ev.preventDefault(); cl.classList.remove('dov', 'dcf'); if (!DCI) return; var c = FC(DCI); if (!c) return; if (c.l === la && c.d === dy) { Toast('Ya esta ahi', 'info'); return } c.l = la; c.d = dy; DCI = null; saveData(); RSG(); ULB(); if (HC(la, dy, c.h, c.id)) { Toast('Conflicto de horario! Clase en rojo. Muévela a un espacio libre.', 'error') } else { Toast(c.n + ' movida exitosamente.') } });
+                cl.addEventListener('drop', function (ev) {
+                    ev.preventDefault();
+                    cl.classList.remove('dov', 'dcf');
+                    if (!DCI) return;
+                    var c = FC(DCI);
+                    if (!c) return;
+                    if (c.l === la && c.d === dy) { Toast('Ya esta ahi', 'info'); return }
+                    c.l = la; c.d = dy;
+                    if (c.bw) {
+                        var monday = getMondayDate(new Date());
+                        c.bwStart = monday.toISOString().split('T')[0];
+                        Toast(c.n + ' movida. Inicio quincenal actualizado a esta semana.', 'success');
+                    } else {
+                        Toast(c.n + ' movida exitosamente.');
+                    }
+                    DCI = null;
+                    saveData();
+                    RSG();
+                    ULB();
+                    if (HC(la, dy, c.h, c.id)) { Toast('Conflicto de horario! Clase en rojo. Muévela a un espacio libre.', 'error') }
+                });
                 cl.addEventListener('mousedown', function (ev) { if (ev.target.closest('.cc')) return; ev.stopPropagation(); SEL_CELL = { l: la, d: dy }; SEL_CARD = null; updateSelectionUI() });
             });
             updateSelectionUI();
@@ -1658,14 +2030,36 @@
             b.querySelectorAll('.dc2').forEach(function (x) { x.addEventListener('click', function () { CD = CD.filter(function (c) { return c.id !== parseInt(x.getAttribute('data-id'), 10) }); saveData(); RCB(); Toast('Eliminada', 'error') }) })
         }
         function MAC() {
-            var md = CMod('mAC', '<div class="flex justify-between mb-5"><h3 class="font-display font-bold text-lg text-textMain">Anadir Clase</h3>' + mcl('mAC') + '</div><div class="space-y-3"><div><label class="block text-xs text-textSec mb-1">Nombre</label><input id="fN" class="fi w-full rounded-lg px-3 py-2 text-sm"></div><div class="grid grid-cols-3 gap-3"><div><label class="block text-xs text-textSec mb-1">Grupo</label><input id="fG" class="fi w-full rounded-lg px-3 py-2 text-sm" placeholder="5A"></div><div><label class="block text-xs text-textSec mb-1">Estudiantes (Opcional)</label><input type="number" id="fStud" class="fi w-full rounded-lg px-3 py-2 text-sm" min="0"></div><div><label class="block text-xs text-textSec mb-1">Tipo</label><select id="fT" class="fi w-full rounded-lg px-3 py-2 text-sm">' + TO2('tech') + '</select></div></div><div class="grid grid-cols-3 gap-3"><div><label class="block text-xs text-textSec mb-1">Lab</label><select id="fL" class="fi w-full rounded-lg px-3 py-2 text-sm">' + LO2() + '</select></div><div><label class="block text-xs text-textSec mb-1">Dia</label><select id="fD" class="fi w-full rounded-lg px-3 py-2 text-sm">' + DO2() + '</select></div><div><label class="block text-xs text-textSec mb-1">Hora</label><select id="fH" class="fi w-full rounded-lg px-3 py-2 text-sm">' + HO2() + '</select></div></div><div class="grid grid-cols-2 gap-3"><div><label class="block text-xs text-textSec mb-1">Profesor</label><input id="fP" class="fi w-full rounded-lg px-3 py-2 text-sm"></div><div><label class="block text-xs text-textSec mb-1">Programas (coma)</label><input id="fPr" class="fi w-full rounded-lg px-3 py-2 text-sm"></div></div><div class="flex gap-3 pt-2"><button class="mx flex-1 bg2 px-4 py-2.5 rounded-lg text-sm font-medium">Cancelar</button><button id="sAC" class="flex-1 bp px-4 py-2.5 rounded-lg text-sm font-medium">Anadir</button></div></div>');
+            var md = CMod('mAC', '<div class="flex justify-between mb-5"><h3 class="font-display font-bold text-lg text-textMain">Anadir Clase</h3>' + mcl('mAC') + '</div><div class="space-y-3"><div><label class="block text-xs text-textSec mb-1">Nombre</label><input id="fN" class="fi w-full rounded-lg px-3 py-2 text-sm"></div><div class="grid grid-cols-3 gap-3"><div><label class="block text-xs text-textSec mb-1">Grupo</label><input id="fG" class="fi w-full rounded-lg px-3 py-2 text-sm" placeholder="5A"></div><div><label class="block text-xs text-textSec mb-1">Estudiantes (Opcional)</label><input type="number" id="fStud" class="fi w-full rounded-lg px-3 py-2 text-sm" min="0"></div><div><label class="block text-xs text-textSec mb-1">Tipo</label><select id="fT" class="fi w-full rounded-lg px-3 py-2 text-sm">' + TO2('tech') + '</select></div></div><div class="grid grid-cols-3 gap-3"><div><label class="block text-xs text-textSec mb-1">Lab</label><select id="fL" class="fi w-full rounded-lg px-3 py-2 text-sm">' + LO2() + '</select></div><div><label class="block text-xs text-textSec mb-1">Dia</label><select id="fD" class="fi w-full rounded-lg px-3 py-2 text-sm">' + DO2() + '</select></div><div><label class="block text-xs text-textSec mb-1">Hora</label><select id="fH" class="fi w-full rounded-lg px-3 py-2 text-sm">' + HO2() + '</select></div></div><div class="grid grid-cols-2 gap-3"><div><label class="block text-xs text-textSec mb-1">Profesor</label><input id="fP" class="fi w-full rounded-lg px-3 py-2 text-sm"></div><div><label class="block text-xs text-textSec mb-1">Programas (coma)</label><input id="fPr" class="fi w-full rounded-lg px-3 py-2 text-sm"></div></div><div class="flex flex-wrap items-center gap-2 mt-2 p-3 rounded-lg bg-base/40 border border-border"><input type="checkbox" id="fBw" class="w-4 h-4 rounded cursor-pointer"><label for="fBw" class="text-sm text-textMain cursor-pointer flex-1">Clase Quincenal</label><div class="relative flex-1 min-w-[150px]"><input type="text" id="fBwStart" class="fi w-full rounded-lg px-3 py-1.5 text-xs cursor-pointer pr-8" placeholder="Seleccionar..." readonly><i class="fas fa-calendar absolute right-3 top-1/2 -translate-y-1/2 text-textMuted pointer-events-none text-xs"></i></div></div><div class="flex gap-3 pt-2"><button class="mx flex-1 bg2 px-4 py-2.5 rounded-lg text-sm font-medium">Cancelar</button><button id="sAC" class="flex-1 bp px-4 py-2.5 rounded-lg text-sm font-medium">Anadir</button></div></div>');
             md.querySelector('.mx').addEventListener('click', function () { CM('mAC') });
+            var fBw = document.getElementById('fBw');
+            var fBwStart = document.getElementById('fBwStart');
+            var fD = document.getElementById('fD');
+
+            fBw.addEventListener('change', function () {
+                fBwStart.value = '';
+                delete fBwStart.dataset.val;
+                fBwStart.disabled = !this.checked;
+                if (!this.checked) closeCustomDatePicker();
+            });
+            fBwStart.addEventListener('click', function () {
+                if (fBw.checked) openCustomDatePicker(fBwStart, fD.value);
+            });
+            fD.addEventListener('change', function () {
+                fBwStart.value = '';
+                delete fBwStart.dataset.val;
+                closeCustomDatePicker();
+            });
+
             document.getElementById('sAC').addEventListener('click', function () {
                 var n = document.getElementById('fN').value.trim(), l = document.getElementById('fL').value, d = document.getElementById('fD').value, h = document.getElementById('fH').value, p = document.getElementById('fP').value.trim(), sVal = parseInt(document.getElementById('fStud').value, 10) || 0, pr = document.getElementById('fPr').value.trim(), t = document.getElementById('fT').value;
                 if (!n || !p) { Toast('Completa campos obligatorios (Nombre, Profesor)', 'warning'); return }
+                var isBw = document.getElementById('fBw').checked;
+                var bwStart = document.getElementById('fBwStart').dataset.val || '';
+                if (isBw && !bwStart) { Toast('Selecciona la fecha de inicio quincenal en el calendario', 'warning'); return; }
                 var newId = NX++;
-                CD.push({ id: newId, n: n, g: document.getElementById('fG').value.trim(), p: p, s: sVal, pr: pr ? pr.split(',').map(function (x) { return x.trim() }).filter(Boolean) : [], t: t, l: l, d: d, h: h });
-                saveData(); CM('mAC');
+                CD.push({ id: newId, n: n, g: document.getElementById('fG').value.trim(), p: p, s: sVal, pr: pr ? pr.split(',').map(function (x) { return x.trim() }).filter(Boolean) : [], t: t, l: l, d: d, h: h, bw: isBw, bwStart: bwStart });
+                saveData(); CM('mAC'); closeCustomDatePicker();
                 if (document.getElementById('cBody')) RCB();
                 if (document.getElementById('sGr')) { RSG(); ULB(); }
                 if (HC(l, d, h, newId)) { Toast('Conflicto de horario! Clase en rojo. Arrástrala a un espacio libre.', 'error'); } else { Toast('Clase agregada'); }
@@ -1682,13 +2076,40 @@
         }
         function MEC(id) {
             var c = FC(id); if (!c) return;
-            var md = CMod('mEC', '<div class="flex justify-between mb-5"><h3 class="font-display font-bold text-lg text-textMain">Editar Clase</h3>' + mcl('mEC') + '</div><div class="space-y-3"><div><label class="block text-xs text-textSec mb-1">Nombre</label><input id="eN2" class="fi w-full rounded-lg px-3 py-2 text-sm" value="' + E(c.n) + '"></div><div class="grid grid-cols-3 gap-3"><div><label class="block text-xs text-textSec mb-1">Grupo</label><input id="eG" class="fi w-full rounded-lg px-3 py-2 text-sm" value="' + E(c.g || '') + '"></div><div><label class="block text-xs text-textSec mb-1">Estudiantes</label><input type="number" id="eStud" class="fi w-full rounded-lg px-3 py-2 text-sm" min="0" value="' + c.s + '"></div><div><label class="block text-xs text-textSec mb-1">Tipo</label><select id="eT" class="fi w-full rounded-lg px-3 py-2 text-sm">' + TO2(c.t) + '</select></div></div><div class="grid grid-cols-3 gap-3"><div><label class="block text-xs text-textSec mb-1">Lab</label><select id="eL" class="fi w-full rounded-lg px-3 py-2 text-sm">' + LABS.map(function (l) { return '<option' + (l === c.l ? ' selected' : '') + '>' + l + '</option>' }).join('') + '</select></div><div><label class="block text-xs text-textSec mb-1">Dia</label><select id="eD" class="fi w-full rounded-lg px-3 py-2 text-sm">' + DAYS.map(function (d) { return '<option' + (d === c.d ? ' selected' : '') + '>' + d + '</option>' }).join('') + '</select></div><div><label class="block text-xs text-textSec mb-1">Hora</label><select id="eH" class="fi w-full rounded-lg px-3 py-2 text-sm">' + HRS.map(function (h) { return '<option' + (h === c.h ? ' selected' : '') + '>' + h + '</option>' }).join('') + '</select></div></div><div class="grid grid-cols-2 gap-3"><div><label class="block text-xs text-textSec mb-1">Profesor</label><input id="eP" class="fi w-full rounded-lg px-3 py-2 text-sm" value="' + E(c.p) + '"></div><div><label class="block text-xs text-textSec mb-1">Programas (coma)</label><input id="ePr" class="fi w-full rounded-lg px-3 py-2 text-sm" value="' + E(c.pr.join(', ')) + '"></div></div><div class="flex gap-3 pt-2"><button class="mx flex-1 bg2 px-4 py-2.5 rounded-lg text-sm font-medium">Cancelar</button><button id="sEC" class="flex-1 ba px-4 py-2.5 rounded-lg text-sm font-medium">Guardar</button></div></div>');
+            var md = CMod('mEC', '<div class="flex justify-between mb-5"><h3 class="font-display font-bold text-lg text-textMain">Editar Clase</h3>' + mcl('mEC') + '</div><div class="space-y-3"><div><label class="block text-xs text-textSec mb-1">Nombre</label><input id="eN2" class="fi w-full rounded-lg px-3 py-2 text-sm" value="' + E(c.n) + '"></div><div class="grid grid-cols-3 gap-3"><div><label class="block text-xs text-textSec mb-1">Grupo</label><input id="eG" class="fi w-full rounded-lg px-3 py-2 text-sm" value="' + E(c.g || '') + '"></div><div><label class="block text-xs text-textSec mb-1">Estudiantes</label><input type="number" id="eStud" class="fi w-full rounded-lg px-3 py-2 text-sm" min="0" value="' + c.s + '"></div><div><label class="block text-xs text-textSec mb-1">Tipo</label><select id="eT" class="fi w-full rounded-lg px-3 py-2 text-sm">' + TO2(c.t) + '</select></div></div><div class="grid grid-cols-3 gap-3"><div><label class="block text-xs text-textSec mb-1">Lab</label><select id="eL" class="fi w-full rounded-lg px-3 py-2 text-sm">' + LABS.map(function (l) { return '<option' + (l === c.l ? ' selected' : '') + '>' + l + '</option>' }).join('') + '</select></div><div><label class="block text-xs text-textSec mb-1">Dia</label><select id="eD" class="fi w-full rounded-lg px-3 py-2 text-sm">' + DAYS.map(function (d) { return '<option' + (d === c.d ? ' selected' : '') + '>' + d + '</option>' }).join('') + '</select></div><div><label class="block text-xs text-textSec mb-1">Hora</label><select id="eH" class="fi w-full rounded-lg px-3 py-2 text-sm">' + HRS.map(function (h) { return '<option' + (h === c.h ? ' selected' : '') + '>' + h + '</option>' }).join('') + '</select></div></div><div class="grid grid-cols-2 gap-3"><div><label class="block text-xs text-textSec mb-1">Profesor</label><input id="eP" class="fi w-full rounded-lg px-3 py-2 text-sm" value="' + E(c.p) + '"></div><div><label class="block text-xs text-textSec mb-1">Programas (coma)</label><input id="ePr" class="fi w-full rounded-lg px-3 py-2 text-sm" value="' + E(c.pr.join(', ')) + '"></div></div><div class="flex flex-wrap items-center gap-2 mt-2 p-3 rounded-lg bg-base/40 border border-border"><input type="checkbox" id="eBw" class="w-4 h-4 rounded cursor-pointer" ' + (c.bw ? 'checked' : '') + '><label for="eBw" class="text-sm text-textMain cursor-pointer flex-1">Clase Quincenal</label><div class="relative flex-1 min-w-[150px]"><input type="text" id="eBwStart" class="fi w-full rounded-lg px-3 py-1.5 text-xs cursor-pointer pr-8" placeholder="Seleccionar..." readonly><i class="fas fa-calendar absolute right-3 top-1/2 -translate-y-1/2 text-textMuted pointer-events-none text-xs"></i></div></div><div class="flex gap-3 pt-2"><button class="mx flex-1 bg2 px-4 py-2.5 rounded-lg text-sm font-medium">Cancelar</button><button id="sEC" class="flex-1 ba px-4 py-2.5 rounded-lg text-sm font-medium">Guardar</button></div></div>');
             md.querySelector('.mx').addEventListener('click', function () { CM('mEC') });
+
+            var eBw = document.getElementById('eBw');
+            var eBwStart = document.getElementById('eBwStart');
+            var eD = document.getElementById('eD');
+
+            eBwStart.dataset.val = c.bwStart || '';
+            eBwStart.value = c.bwStart ? formatDateDisplay(c.bwStart) : '';
+            if (!c.bw) eBwStart.disabled = true;
+
+            eBw.addEventListener('change', function () {
+                eBwStart.value = '';
+                delete eBwStart.dataset.val;
+                eBwStart.disabled = !this.checked;
+                if (!this.checked) closeCustomDatePicker();
+            });
+            eBwStart.addEventListener('click', function () {
+                if (eBw.checked) openCustomDatePicker(eBwStart, eD.value);
+            });
+            eD.addEventListener('change', function () {
+                eBwStart.value = '';
+                delete eBwStart.dataset.val;
+                closeCustomDatePicker();
+            });
+
             document.getElementById('sEC').addEventListener('click', function () {
                 var n = document.getElementById('eN2').value.trim(); if (!n) { Toast('Completa', 'warning'); return }
                 var l = document.getElementById('eL').value, d = document.getElementById('eD').value, h = document.getElementById('eH').value, gVal = document.getElementById('eG').value.trim(), pVal = document.getElementById('eP').value.trim(), sVal = parseInt(document.getElementById('eStud').value, 10) || 0, tVal = document.getElementById('eT').value, prVal = document.getElementById('ePr').value.split(',').map(function (x) { return x.trim() }).filter(Boolean);
-                c.n = n; c.g = gVal; c.l = l; c.d = d; c.h = h; c.p = pVal; c.s = sVal; c.t = tVal; c.pr = prVal;
-                saveData(); CM('mEC'); if (document.getElementById('cBody')) RCB(); if (document.getElementById('sGr')) { RSG(); ULB(); }
+                var isBw = document.getElementById('eBw').checked;
+                var bwStart = document.getElementById('eBwStart').dataset.val || '';
+                if (isBw && !bwStart) { Toast('Selecciona la fecha de inicio quincenal en el calendario', 'warning'); return; }
+                c.n = n; c.g = gVal; c.l = l; c.d = d; c.h = h; c.p = pVal; c.s = sVal; c.t = tVal; c.pr = prVal; c.bw = isBw; c.bwStart = bwStart;
+                saveData(); CM('mEC'); closeCustomDatePicker(); if (document.getElementById('cBody')) RCB(); if (document.getElementById('sGr')) { RSG(); ULB(); }
                 if (HC(l, d, h, c.id)) { Toast('Conflicto de horario! Clase en rojo. Muévela a un espacio libre.', 'error'); } else { Toast('Actualizada'); }
             })
         }
@@ -1801,11 +2222,23 @@
             document.getElementById('dmMat').addEventListener('change', RDMR)
         }
         function RDMR() {
-            var dn = (document.getElementById('dmDoc').value || '').trim(), mn = (document.getElementById('dmMat').value || '').trim(), res = document.getElementById('dmRes');
-            if (!dn && !mn) { res.innerHTML = '<div class="gc rounded-xl p-8 text-center"><p class="text-textMuted text-sm">Selecciona un docente o materia</p></div>'; return }
-            var fl = CD.filter(function (c) { if (dn && c.p !== dn) return false; if (mn && c.n !== mn) return false; return true }).sort(function (a, b) { return H2M(a.h) - H2M(b.h) });
+            var dn = (document.getElementById('dmDoc').value || '').trim(), mn = (document.getElementById('dmMat').value || '').trim(),
+                res = document.getElementById('dmRes');
+            if (!dn && !mn) {
+                res.innerHTML = '<div class="gc rounded-xl p-8 text-center"><p class="text-textMuted text-sm">Selecciona un docente o materia</p></div>';
+                return
+            }
+            var fl = CD.filter(function (c) {
+                if (dn && c.p !== dn) return false;
+                if (mn && c.n !== mn) return false;
+                return true
+            }).sort(function (a, b) {
+                return H2M(a.h) - H2M(b.h)
+            });
             var h = '<div class="gc rounded-xl p-5"><div class="flex items-center justify-between mb-4"><h4 class="font-display font-semibold text-textMain text-sm">Resultados</h4><span class="text-xs px-2 py-0.5 rounded-full bg-primary/10 text-primary border border-primary/20">' + fl.length + ' clases</span></div>';
-            if (!fl.length) { h += '<p class="text-textMuted text-sm text-center py-6">Sin resultados</p>' }
+            if (!fl.length) {
+                h += '<p class="text-textMuted text-sm text-center py-6">Sin resultados</p>'
+            }
             else {
                 h += '<div class="space-y-2">';
                 fl.forEach(function (c) {
@@ -1814,40 +2247,119 @@
                 h += '</div>'
             }
             h += '</div>'; res.innerHTML = h;
-            res.querySelectorAll('[data-prof]').forEach(function (el) { el.addEventListener('click', function () { FST(el.getAttribute('data-prof')) }) })
+            res.querySelectorAll('[data-prof]').forEach(function (el) {
+                el.addEventListener('click',
+                    function () {
+                        FST(el.getAttribute('data-prof'))
+                    })
+            })
         }
         function RRV(ct) {
-            var now = new Date(), yr = now.getFullYear(), mo = now.getMonth();
-            ct.innerHTML = '<div class="flex flex-wrap items-center gap-3 mb-4"><div class="flex items-center gap-2"><button id="rvPrev" class="bg2 px-3 py-2 rounded-lg text-sm"><i class="fas fa-chevron-left"></i></button><h3 id="rvTitle" class="font-display font-bold text-base text-textMain min-w-[180px] text-center"></h3><button id="rvNext" class="bg2 px-3 py-2 rounded-lg text-sm"><i class="fas fa-chevron-right"></i></button></div><div class="flex gap-1 flex-wrap">' + LABSEQ.map(function (l) { return '<button class="rvl lbb text-xs" data-l="' + l + '"><span class="w-2 h-2 rounded-full" style="background:' + LC[l].d + '"></span>' + l + '</button>' }).join('') + '</div><button id="btnPDF" class="ml-auto bp text-sm px-3 py-2 rounded-lg flex items-center gap-2 font-medium" title="Descargar PDF"><i class="fas fa-file-pdf text-xs"></i> <span class="hidden sm:inline">Descargar PDF</span></button><div id="rvLeg" class="flex gap-2 text-xs text-textMuted"></div></div><div class="rounded-xl overflow-hidden border border-border/50"><div class="overflow-x-auto"><div id="rvTable" class="min-w-[800px]"></div></div></div><div id="rvPrintInfo" class="print-only"></div>';
+            var now = new Date(),
+                yr = now.getFullYear(),
+                mo = now.getMonth();
+            ct.innerHTML = '<div class="flex flex-wrap items-center gap-3 mb-4"><div class="flex items-center gap-2"><button id="rvPrev" class="bg2 px-3 py-2 rounded-lg text-sm"><i class="fas fa-chevron-left"></i></button><h3 id="rvTitle" class="font-display font-bold text-base text-textMain min-w-[180px] text-center"></h3><button id="rvNext" class="bg2 px-3 py-2 rounded-lg text-sm"><i class="fas fa-chevron-right"></i></button></div><div class="flex gap-1 flex-wrap">' + LABSEQ.map(function (l) {
+                return '<button class="rvl lbb text-xs" data-l="' + l + '"><span class="w-2 h-2 rounded-full" style="background:' + LC[l].d + '"></span>' + l + '</button>'
+            })
+                .join('') + '</div><button id="btnPDF" class="ml-auto bp text-sm px-3 py-2 rounded-lg flex items-center gap-2 font-medium" title="Descargar PDF"><i class="fas fa-file-pdf text-xs"></i> <span class="hidden sm:inline">Descargar PDF</span></button><div id="rvLeg" class="flex gap-2 text-xs text-textMuted"></div></div><div class="rounded-xl overflow-hidden border border-border/50"><div class="overflow-x-auto"><div id="rvTable" class="min-w-[800px]"></div></div></div><div id="rvPrintInfo" class="print-only"></div>';
             var rvl = null;
-            ct.querySelectorAll('.rvl').forEach(function (b) { b.addEventListener('click', function () { var l = b.getAttribute('data-l'); if (rvl === l) { rvl = null; b.classList.remove('act') } else { ct.querySelectorAll('.rvl').forEach(function (x) { x.classList.remove('act') }); rvl = l; b.classList.add('act') } RVRender(yr, mo, rvl) }) });
-            var checkNextButton = function (cYr, cMo) { var btnN = document.getElementById('rvNext'); var nowR = new Date(); var rYr = nowR.getFullYear(), rMo = nowR.getMonth(); if (cYr > rYr || (cYr === rYr && cMo >= rMo)) { btnN.disabled = true } else { btnN.disabled = false } };
-            document.getElementById('rvPrev').addEventListener('click', function () { mo--; if (mo < 0) { mo = 11; yr-- } RVRender(yr, mo, rvl); checkNextButton(yr, mo) });
-            document.getElementById('rvNext').addEventListener('click', function () { var nowR = new Date(); var rYr = nowR.getFullYear(), rMo = nowR.getMonth(); if (yr > rYr || (yr === rYr && mo >= rMo)) { Toast('No se puede ver meses futuros', 'warning'); return } mo++; if (mo > 11) { mo = 0; yr++ } RVRender(yr, mo, rvl); checkNextButton(yr, mo) });
+            ct.querySelectorAll('.rvl').forEach(function (b) {
+                b.addEventListener('click', function () {
+                    var l = b.getAttribute('data-l');
+                    if (rvl === l) {
+                        rvl = null;
+                        b.classList.remove('act')
+                    }
+                    else {
+                        ct.querySelectorAll('.rvl').forEach(function (x) {
+                            x.classList.remove('act')
+                        });
+                        rvl = l;
+                        b.classList.add('act')
+                    }
+                    RVRender(yr, mo, rvl)
+                })
+            });
+            var checkNextButton = function (cYr, cMo) {
+                var btnN = document.getElementById('rvNext');
+                var nowR = new Date();
+                var rYr = nowR.getFullYear(),
+                    rMo = nowR.getMonth();
+                if (cYr > rYr || (cYr === rYr && cMo >= rMo)) {
+                    btnN.disabled = true
+                }
+                else {
+                    btnN.disabled = false
+                }
+            };
+            document.getElementById('rvPrev').addEventListener('click', function () {
+                mo--;
+                if (mo < 0) { mo = 11; yr-- } RVRender(yr, mo, rvl);
+                checkNextButton(yr, mo)
+            });
+            document.getElementById('rvNext').addEventListener('click', function () {
+                var nowR = new Date();
+                var rYr = nowR.getFullYear(),
+                    rMo = nowR.getMonth();
+                if (yr > rYr || (yr === rYr && mo >= rMo)) {
+                    Toast('No se puede ver meses futuros', 'warning'); return
+                }
+                mo++;
+                if (mo > 11) {
+                    mo = 0; yr++
+                }
+                RVRender(yr, mo, rvl); checkNextButton(yr, mo)
+            });
             document.getElementById('btnPDF').addEventListener('click', function () {
                 var existingPrint = document.getElementById('printArea'); if (existingPrint) existingPrint.remove();
                 var printArea = document.createElement('div'); printArea.id = 'printArea';
-                var classesToPrint = CD.filter(function (c) { if (rvl && c.l !== rvl) return false; return true; });
-                var uniqueHours = []; classesToPrint.forEach(function (c) { if (uniqueHours.indexOf(c.h) === -1) uniqueHours.push(c.h); });
-                uniqueHours.sort(function (a, b) { return H2M(a) - H2M(b); });
+                var classesToPrint = CD.filter(function (c) {
+                    if (rvl && c.l !== rvl) return false;
+                    return true;
+                });
+                var uniqueHours = []; classesToPrint.forEach(function (c) {
+                    if (uniqueHours.indexOf(c.h) === -1) uniqueHours.push(c.h);
+
+                });
+                uniqueHours.sort(function (a, b) {
+                    return H2M(a) - H2M(b);
+                });
                 var html = '<h2>Horario Semanal de Clases' + (rvl ? ' - ' + rvl : ' - Todos los Laboratorios') + '</h2>';
                 html += '<table>'; html += '<thead><tr><th style="width:8%;">Hora</th>';
-                DAYS.forEach(function (day) { html += '<th>' + day + '</th>'; });
+                DAYS.forEach(function (day) {
+                    html += '<th>' + day + '</th>';
+                });
                 html += '</tr></thead><tbody>';
-                if (uniqueHours.length === 0) { html += '<tr><td colspan="7" style="text-align:center;">No hay clases registradas.</td></tr>'; }
+                if (uniqueHours.length === 0) {
+                    html += '<tr><td colspan="7" style="text-align:center;">No hay clases registradas.</td></tr>';
+                }
                 else {
                     uniqueHours.forEach(function (hr) {
                         html += '<tr><td style="font-weight:bold; text-align:center;">' + hr + '</td>';
                         DAYS.forEach(function (day) {
-                            html += '<td>'; var dayClasses = classesToPrint.filter(function (c) { return c.d === day && c.h === hr; });
+                            html += '<td>';
+                            var dayClasses = classesToPrint.filter(function (c) {
+                                return c.d === day && c.h === hr;
+                            });
                             if (dayClasses.length > 0) {
                                 dayClasses.forEach(function (c, idx) {
                                     if (idx > 0) html += '<hr>';
-                                    html += '<div><strong style="font-size:11pt;">' + E(c.n) + (c.g ? ' (' + c.g + ')' : '') + '</strong></div>';
+
+                                    // Resaltado para clases quincenales en el PDF
+                                    var divStyle = '';
+                                    var titleText = '';
+                                    if (c.bw) {
+                                        divStyle = 'background-color: #fff3cd; border: 1px dashed #ffc107; padding: 4px; border-radius: 4px; -webkit-print-color-adjust: exact; print-color-adjust: exact;';
+                                        titleText = ' <span style="color: #d97706; font-weight: bold;">[Quincenal]</span>';
+                                    }
+
+                                    html += '<div style="' + divStyle + '">';
+                                    html += '<strong style="font-size:11pt;">' + E(c.n) + (c.g ? ' (' + c.g + ')' : '') + titleText + '</strong>';
                                     html += '<div style="margin-top:4px; font-size:9pt;"><b>Lab:</b> ' + c.l + '</div>';
                                     html += '<div style="font-size:9pt;"><b>Prof:</b> ' + E(c.p) + '</div>';
                                     html += '<div style="font-size:9pt;"><b>Est:</b> ' + (c.s > 0 ? c.s : '-') + '</div>';
                                     html += '<div style="font-size:9pt;"><b>Prog:</b> ' + E(c.pr && c.pr.length > 0 ? c.pr.join(', ') : '-') + '</div>';
+                                    html += '</div>';
                                 });
                             } else { html += '&nbsp;'; }
                             html += '</td>';
@@ -1856,28 +2368,77 @@
                     });
                 }
                 html += '</tbody></table>';
-                printArea.innerHTML = html; document.body.appendChild(printArea); window.print(); document.body.removeChild(printArea);
+                printArea.innerHTML = html;
+                document.body.appendChild(printArea);
+                window.print();
+                document.body.removeChild(printArea);
             });
             RVRender(yr, mo, rvl); checkNextButton(yr, mo)
         }
         function RVRender(yr, mo, fl) {
             var mn = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
             document.getElementById('rvTitle').textContent = mn[mo] + ' ' + yr;
-            var fd = new Date(yr, mo, 1).getDay(), dim = new Date(yr, mo + 1, 0).getDate(), sd = fd === 0 ? 6 : fd - 1;
+            var fd = new Date(yr, mo, 1).getDay(),
+                dim = new Date(yr, mo + 1, 0).getDate(),
+                sd = fd === 0 ? 6 : fd - 1;
             var dayN = ['Lun', 'Mar', 'Mie', 'Jue', 'Vie', 'Sab', 'Dom'], d2i = { Lunes: 0, Martes: 1, Miercoles: 2, Jueves: 3, Viernes: 4, Sabado: 5 };
             var h = '<table style="width:100%;border-collapse:collapse;table-layout:fixed">'; h += '<thead><tr>'; dayN.forEach(function (dn) { h += '<th class="sh" style="text-align:center">' + dn + '</th>' }); h += '</tr></thead><tbody><tr>';
-            for (var i = 0; i < sd; i++) { h += '<td style="padding:8px;min-height:90px;background:rgba(17,24,39,.2);border-bottom:1px solid rgba(37,48,69,.4)"></td>' }
+            for (var i = 0; i < sd; i++) {
+                h += '<td style="padding:8px;min-height:90px;background:rgba(17,24,39,.2);border-bottom:1px solid rgba(37,48,69,.4)"></td>'
+            }
             for (var d = 1; d <= dim; d++) {
-                var dt = new Date(yr, mo, d), di = dt.getDay(), dni = di === 0 ? 6 : di - 1, isW = dni >= 5, isT = dt.toDateString() === new Date().toDateString();
-                var cls = CD.filter(function (c) { if (fl && c.l !== fl) return false; var ci = d2i[c.d]; if (ci === undefined || ci !== dni) return false; return true }).sort(function (a, b) { return H2M(a.h) - H2M(b.h) });
+                var dt = new Date(yr, mo, d),
+                    di = dt.getDay(),
+                    dni = di === 0 ? 6 : di - 1,
+                    isW = dni >= 5,
+                    isT = dt.toDateString() === new Date().toDateString();
+                var cls = CD.filter(function (c) {
+                    if (fl && c.l !== fl) return false;
+                    var ci = d2i[c.d];
+                    if (ci === undefined || ci !== dni) return false; return true
+                })
+                    .sort(function (a, b) {
+                        return H2M(a.h) - H2M(b.h)
+                    });
                 var tdStyle = 'padding:6px;min-height:90px;border-bottom:1px solid rgba(37,48,69,.4);';
-                if (isT) tdStyle += 'background:rgba(16,185,129,.06);border-left:2px solid #10b981;'; else if (isW) tdStyle += 'background:rgba(17,24,39,.15);'; else tdStyle += 'background:rgba(17,24,39,.3);';
+                if (isT) tdStyle += 'background:rgba(16,185,129,.06);border-left:2px solid #10b981;';
+                else if (isW) tdStyle += 'background:rgba(17,24,39,.15);';
+                else tdStyle += 'background:rgba(17,24,39,.3);';
                 h += '<td style="' + tdStyle + '">';
                 h += '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px"><span style="font-size:12px;font-weight:700;' + (isT ? 'color:#10b981' : 'color:#e8edf5') + '">' + d + '</span>' + (cls.length ? '<span style="font-size:9px;color:#546478">' + cls.length + '</span>' : '') + '</div>';
+
                 cls.forEach(function (c) {
-                    var progs = c.pr && c.pr.length > 0 ? c.pr.join(', ') : '-'; var stud = c.s > 0 ? c.s : '-'; var screenText = c.h.substring(0, 7) + ' ' + c.n;
-                    var printHTML = '<div class="rv-event-print"><strong>' + E(c.h) + ' - ' + E(c.n) + '</strong><br>Prof: ' + E(c.p) + '<br>Est: ' + stud + '<br>Lab: ' + E(c.l) + '<br>Prog: ' + E(progs) + '</div>';
-                    h += '<div class="rounded rv-event" style="border-radius:4px;padding:2px 4px;margin-bottom:2px;font-size:10px;line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;cursor:pointer;background:' + LC[c.l].d + '22;color:' + LC[c.l].d + ';border-left:2px solid ' + LC[c.l].d + '" title="' + E(c.p) + ' - ' + c.h + '"><span class="rv-event-screen">' + screenText + '</span>' + printHTML + '</div>'
+                    var progs = c.pr && c.pr.length > 0 ? c.pr.join(', ') : '-';
+                    var stud = c.s > 0 ? c.s : '-';
+
+                    // Lógica para resaltar quincenales en el calendario
+                    var isBw = c.bw;
+                    var isActiveBw = isClassActiveThisWeek(c);
+                    var bgColor = LC[c.l].d + '22';
+                    var txtColor = LC[c.l].d;
+                    var borderColor = LC[c.l].d;
+                    var extraLabel = '';
+
+                    if (isBw) {
+                        if (isActiveBw) {
+                            extraLabel = ' (Q)';
+                            bgColor = 'rgba(245, 158, 11, 0.2)';
+                            txtColor = '#f59e0b';
+                            borderColor = '#f59e0b';
+                        } else {
+                            bgColor = 'rgba(84, 100, 120, 0.15)';
+                            txtColor = '#546478';
+                            borderColor = '#546478';
+                        }
+                    }
+
+                    var screenText = c.h.substring(0, 7) + ' ' + c.n;
+                    if (isBw && !isActiveBw) {
+                        screenText = c.h.substring(0, 7) + ' (Inactiva) ' + c.n;
+                    }
+
+                    var printHTML = '<div class="rv-event-print"><strong>' + E(c.h) + ' - ' + E(c.n) + (isBw ? ' (Quincenal)' : '') + '</strong><br>Prof: ' + E(c.p) + '<br>Est: ' + stud + '<br>Lab: ' + E(c.l) + '<br>Prog: ' + E(progs) + '</div>';
+                    h += '<div class="rounded rv-event" style="border-radius:4px;padding:2px 4px;margin-bottom:2px;font-size:10px;line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;cursor:pointer;background:' + bgColor + ';color:' + txtColor + ';border-left:2px solid ' + borderColor + '" title="' + E(c.p) + ' - ' + c.h + '"><span class="rv-event-screen">' + screenText + extraLabel + '</span>' + printHTML + '</div>'
                 });
                 h += '</td>';
                 if ((sd + d) % 7 === 0 && d < dim) h += '</tr><tr>'
@@ -1889,19 +2450,44 @@
             var leg = '<span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-primary"></span>Hoy</span>';
             if (fl) leg += '<span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full" style="background:' + LC[fl].d + '"></span>' + fl + '</span>';
             document.getElementById('rvLeg').innerHTML = leg;
-            var printDiv = document.getElementById('rvPrintInfo'); var tableHTML = '';
-            var classesInMonth = CD.filter(function (c) { if (fl && c.l !== fl) return false; return true }).sort(function (a, b) { var order = { Lunes: 1, Martes: 2, Miercoles: 3, Jueves: 4, Viernes: 5, Sabado: 6 }; if (order[a.d] !== order[b.d]) return order[a.d] - order[b.d]; return H2M(a.h) - H2M(b.h) });
+            var printDiv = document.getElementById('rvPrintInfo');
+            var tableHTML = '';
+            var classesInMonth = CD.filter(function (c) {
+                if (fl && c.l !== fl) return false;
+                return true
+            })
+                .sort(function (a, b) {
+                    var order = {
+                        Lunes: 1, Martes: 2, Miercoles: 3, Jueves: 4, Viernes: 5, Sabado: 6
+                    };
+                    if (order[a.d] !== order[b.d]) return order[a.d] - order[b.d];
+                    return H2M(a.h) - H2M(b.h)
+                });
             if (classesInMonth.length > 0) {
                 tableHTML += '<h3 style="text-align:center;margin-bottom:15px;text-decoration:underline">DETALLE DE MATERIAS - ' + (fl ? fl.toUpperCase() : 'TODOS LOS LABS') + '</h3>';
-                tableHTML += '<table>'; tableHTML += '<thead><tr><th>MATERIA</th><th>GRUPO</th><th>ESTUDIANTES</th><th>PROFESOR</th><th>LAB</th><th>PROGRAMAS</th></tr></thead>';
+                tableHTML += '<table>';
+                tableHTML += '<thead><tr><th>MATERIA</th><th>GRUPO</th><th>ESTUDIANTES</th><th>PROFESOR</th><th>LAB</th><th>PROGRAMAS</th></tr></thead>';
                 tableHTML += '<tbody>';
-                classesInMonth.forEach(function (c) { tableHTML += '<tr><td>' + E(c.n) + '</td><td>' + E(c.g || '-') + '</td><td>' + (c.s || '-') + '</td><td>' + E(c.p) + '</td><td>' + c.l + '</td><td>' + E(c.pr.join(', ')) + '</td></tr>' });
+                classesInMonth.forEach(function (c) {
+                    tableHTML += '<tr><td>' + E(c.n) + '</td><td>' + E(c.g || '-') + '</td><td>' + (c.s || '-') + '</td><td>' + E(c.p) + '</td><td>' + c.l + '</td><td>' + E(c.pr.join(', ')) + '</td></tr>'
+                });
                 tableHTML += '</tbody></table>'
-            } else { tableHTML = '<p style="text-align:center">No hay clases registradas para este laboratorio en este periodo.</p>' }
+            }
+            else {
+                tableHTML = '<p style="text-align:center">No hay clases registradas para este laboratorio en este periodo.</p>'
+            }
             printDiv.innerHTML = tableHTML
         }
         var _Views = null;
-        document.addEventListener('click', function (ev) { var dr = document.getElementById('sDrp'); if (dr && dr.classList.contains('sh')) { var sr = document.getElementById('cSrch'); if (sr && ev.target !== sr && !dr.contains(ev.target)) { dr.classList.remove('sh') } } });
+        document.addEventListener('click', function (ev) {
+            var dr = document.getElementById('sDrp');
+            if (dr && dr.classList.contains('sh')) {
+                var sr = document.getElementById('cSrch');
+                if (sr && ev.target !== sr && !dr.contains(ev.target)) {
+                    dr.classList.remove('sh')
+                }
+            }
+        });
     </script>
 </body>
 
