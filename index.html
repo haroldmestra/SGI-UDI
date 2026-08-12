@@ -1238,68 +1238,68 @@
         var calCurrentDate = new Date();
 
         function Toast(m, t) {
-            t = t || 'success'; 
+            t = t || 'success';
             var c = document.getElementById('tc');
-            var cls = { 
-                success: 'border-l-4 border-l-primary bg-primary/10 text-primary', 
-                error: 'border-l-4 border-l-danger bg-danger/10 text-danger', 
-                warning: 'border-l-4 border-l-accent bg-accent/10 text-accent', 
-                info: 'border-l-4 border-l-info bg-info/10 text-info' 
+            var cls = {
+                success: 'border-l-4 border-l-primary bg-primary/10 text-primary',
+                error: 'border-l-4 border-l-danger bg-danger/10 text-danger',
+                warning: 'border-l-4 border-l-accent bg-accent/10 text-accent',
+                info: 'border-l-4 border-l-info bg-info/10 text-info'
             };
-            var ico = { 
-                success: 'fa-check-circle', 
-                error: 'fa-exclamation-circle', 
-                warning: 'fa-exclamation-triangle', 
-                info: 'fa-info-circle' 
+            var ico = {
+                success: 'fa-check-circle',
+                error: 'fa-exclamation-circle',
+                warning: 'fa-exclamation-triangle',
+                info: 'fa-info-circle'
             };
             var el = document.createElement('div'); el.style.pointerEvents = 'auto';
             el.className = 'toast flex items-center gap-3 px-4 py-3 rounded-xl ' + cls[t] + ' text-sm font-medium shadow-lg';
             el.innerHTML = '<i class="fas ' + ico[t] + ' flex-shrink-0"></i><span>' + m + '</span>';
-            c.appendChild(el); 
-            setTimeout(function () { 
-                if (el.parentNode) el.remove() 
+            c.appendChild(el);
+            setTimeout(function () {
+                if (el.parentNode) el.remove()
             }, 3300)
         }
-        function E(s) { 
-            var d = document.createElement('div'); 
-            d.textContent = s; 
-            return d.innerHTML 
+        function E(s) {
+            var d = document.createElement('div');
+            d.textContent = s;
+            return d.innerHTML
         }
-        function CM(id) { 
-            var e = document.getElementById(id); 
-            if (e) e.classList.remove('sh') 
+        function CM(id) {
+            var e = document.getElementById(id);
+            if (e) e.classList.remove('sh')
         }
         function CMod(id, html) {
-            var c = document.getElementById('mc'), 
-            x = document.getElementById(id);
+            var c = document.getElementById('mc'),
+                x = document.getElementById(id);
             if (x) x.remove();
-            var d = document.createElement('div'); 
+            var d = document.createElement('div');
             d.id = id; d.className = 'mo';
             d.innerHTML = '<div class="mc2 gc rounded-2xl p-5 sm:p-6 max-w-2xl mx-auto">' + html + '</div>';
             c.appendChild(d);
             d.addEventListener('click', function (e) { if (e.target === d) CM(id) });
             d.classList.add('sh'); return d
         }
-        function mcl(id) { 
-            return '<button class="mx text-textMuted hover:text-textMain bg-transparent border-none cursor-pointer text-lg"><i class="fas fa-xmark"></i></button>' 
+        function mcl(id) {
+            return '<button class="mx text-textMuted hover:text-textMain bg-transparent border-none cursor-pointer text-lg"><i class="fas fa-xmark"></i></button>'
         }
-        function SBS(s) { 
-            var cls = { 
-                'Operativo': 'so', 'En mantenimiento': 'smn', 'Danado': 'sda' 
-            }; 
-            return '<span class="' + (cls[s] || '') + ' text-xs px-2 py-0.5 rounded-full">' + s + '</span>' 
+        function SBS(s) {
+            var cls = {
+                'Operativo': 'so', 'En mantenimiento': 'smn', 'Danado': 'sda'
+            };
+            return '<span class="' + (cls[s] || '') + ' text-xs px-2 py-0.5 rounded-full">' + s + '</span>'
         }
-        function TN() { 
-            return DNAMES[new Date().getDay()] 
+        function TN() {
+            return DNAMES[new Date().getDay()]
         }
-        function H2M(h) { 
-            var p = h.match(/(\d+):(\d+)\s*(a\.m\.|p\.m\.)/); 
-            if (!p) return 9999; 
-            var r = parseInt(p[1]), 
-            m = parseInt(p[2]); 
-            if (p[3] === 'p.m.' && r !== 12) r += 12; 
-            if (p[3] === 'a.m.' && r === 12) r = 0; 
-            return r * 60 + m 
+        function H2M(h) {
+            var p = h.match(/(\d+):(\d+)\s*(a\.m\.|p\.m\.)/);
+            if (!p) return 9999;
+            var r = parseInt(p[1]),
+                m = parseInt(p[2]);
+            if (p[3] === 'p.m.' && r !== 12) r += 12;
+            if (p[3] === 'a.m.' && r === 12) r = 0;
+            return r * 60 + m
         }
         function getMondayDate(d) {
             d = new Date(d);
@@ -1334,101 +1334,95 @@
             return false;
         }
 
-        function FC(id) { 
+        function FC(id) {
             for (var i = 0; i < CD.length; i++)
-            if (CD[i].id === id) return CD[i];
-            return null 
+                if (CD[i].id === id) return CD[i];
+            return null
         }
-        function GC(t) { 
-            return { 
-                lab: 'cl', tech: 'ct2', biblio: 'cb', other: 'co' 
-            }
-            [t] || 'co' 
+        function GC(t) {
+            return {
+                'Teórico-Práctico': 'cl', 'Práctico': 'ct2', 'Teórico': 'cb'
+            }[t] || 'co'
         }
-        function LO2() { 
-            return LABS.map(function (l) { 
-                return '<option>' + l + '</option>' 
+        function LO2() {
+            return LABS.map(function (l) {
+                return '<option>' + l + '</option>'
             })
-            .join('') 
+                .join('')
         }
-        function HO2() { 
-            return HRS.map(function (h) { 
-                return '<option>' + h + '</option>' 
+        function HO2() {
+            return HRS.map(function (h) {
+                return '<option>' + h + '</option>'
             })
-            .join('') 
+                .join('')
         }
-        function DO2() { 
-            return DAYS.map(function (d) { 
-                return '<option>' + d + '</option>' 
+        function DO2() {
+            return DAYS.map(function (d) {
+                return '<option>' + d + '</option>'
             })
-            .join('') 
+                .join('')
         }
-        function TO2(s) { 
-            return ['lab', 'tech', 'biblio', 'other'].map(function (t) { 
-                return '<option value="' + t + '"' + (t === s ? ' selected' : '') + '>' + 
-                    { 
-                    lab: 'Laboratorio', 
-                    tech: 'Tecnologia', 
-                    biblio: 'Biblioteca', 
-                    other: 'Otro' 
-                }[t] + '</option>' 
+        function TO2(s) {
+            return ['Teórico-Práctico', 'Práctico', 'Teórico'].map(function (t) {
+                return '<option value="' + t + '"' + (t === s ? ' selected' : '') + '>' + t + '</option>'
             })
-            .join('') 
+                .join('')
         }
-        function openSb() { 
-            document.getElementById('sidebar').classList.add('open'); document.getElementById('sbOverlay').classList.add('vis'); document.body.classList.add('so') 
+        function openSb() {
+            document.getElementById('sidebar').classList.add('open'); document.getElementById('sbOverlay').classList.add('vis'); document.body.classList.add('so')
         }
-        function closeSb() { 
-            document.getElementById('sidebar').classList.remove('open'); document.getElementById('sbOverlay').classList.remove('vis'); document.body.classList.remove('so') 
+        function closeSb() {
+            document.getElementById('sidebar').classList.remove('open'); document.getElementById('sbOverlay').classList.remove('vis'); document.body.classList.remove('so')
         }
         function BSB() {
             var items = [
-                { v: 'dashboard', i: 'fa-th-large', l: 'Dashboard' }, 
-                { v: 'inventario', i: 'fa-desktop', l: 'Inventario' }, 
-                { v: 'horarios', i: 'fa-calendar-alt', l: 'Horarios' }, 
-                { v: 'clases', i: 'fa-chalkboard-user', l: 'Clases' }, 
-                { dv: 1, t: 'Academicos' }, 
-                { v: 'docentes', i: 'fa-user-tie', l: 'Docentes' }, 
-                { v: 'materias', i: 'fa-book-open', l: 'Materias' }, 
-                { v: 'docmateria', i: 'fa-link', l: 'Doc. x Materia' }, 
-                { dv: 1, t: 'Reportes' }, { v: 'reservacion', i: 'fa-file-contract', l: 'Reservacion'
+                { v: 'dashboard', i: 'fa-th-large', l: 'Dashboard' },
+                { v: 'inventario', i: 'fa-desktop', l: 'Inventario' },
+                { v: 'horarios', i: 'fa-calendar-alt', l: 'Horarios' },
+                { v: 'clases', i: 'fa-chalkboard-user', l: 'Clases' },
+                { dv: 1, t: 'Academicos' },
+                { v: 'docentes', i: 'fa-user-tie', l: 'Docentes' },
+                { v: 'materias', i: 'fa-book-open', l: 'Materias' },
+                { v: 'docmateria', i: 'fa-link', l: 'Doc. x Materia' },
+                { dv: 1, t: 'Reportes' }, {
+                    v: 'reservacion', i: 'fa-file-contract', l: 'Reservacion'
                 }];
-            var h = ''; 
-            items.forEach(function (it) { 
-                if (it.dv) { 
-                    h += '<div class="sdiv">' + it.t + '</div>'; 
-                    return 
-                } 
-                h += '<button type="button" class="sb" data-v="' + it.v + '"><i class="fas ' + it.i + '"></i><span>' + it.l + '</span></button>' 
+            var h = '';
+            items.forEach(function (it) {
+                if (it.dv) {
+                    h += '<div class="sdiv">' + it.t + '</div>';
+                    return
+                }
+                h += '<button type="button" class="sb" data-v="' + it.v + '"><i class="fas ' + it.i + '"></i><span>' + it.l + '</span></button>'
             });
             document.getElementById('sbNav').innerHTML = h;
-            document.querySelectorAll('#sbNav .sb').forEach(function (b) { 
-                b.addEventListener('click', function () { 
-                    SV(b.getAttribute('data-v')); 
-                    closeSb() 
-                }) 
+            document.querySelectorAll('#sbNav .sb').forEach(function (b) {
+                b.addEventListener('click', function () {
+                    SV(b.getAttribute('data-v'));
+                    closeSb()
+                })
             })
         }
-        var VT = { 
-            dashboard: ['Dashboard', 'Resumen general'], 
-            inventario: ['Inventario', 'Equipos PC y monitores'], 
-            horarios: ['Horarios', 'Horarios por laboratorio'], 
-            clases: ['Clases', 'Clases programadas'], 
-            docentes: ['Docentes', 'Gestion de docentes'], 
-            materias: ['Materias', 'Gestion de materias'], 
-            docmateria: ['Doc. x Materia', 'Busqueda cruzada'], reservacion: ['Reservacion', 'Tabla mensual'] 
+        var VT = {
+            dashboard: ['Dashboard', 'Resumen general'],
+            inventario: ['Inventario', 'Equipos PC y monitores'],
+            horarios: ['Horarios', 'Horarios por laboratorio'],
+            clases: ['Clases', 'Clases programadas'],
+            docentes: ['Docentes', 'Gestion de docentes'],
+            materias: ['Materias', 'Gestion de materias'],
+            docmateria: ['Doc. x Materia', 'Busqueda cruzada'], reservacion: ['Reservacion', 'Tabla mensual']
         };
         function SV(v) {
             if (typeof stopQRScanner === 'function') stopQRScanner();
             closeCustomDatePicker();
             CV = v;
-            document.querySelectorAll('#sbNav .sb').forEach(function (b) { 
-                b.classList.toggle('act', b.getAttribute('data-v') === v) 
+            document.querySelectorAll('#sbNav .sb').forEach(function (b) {
+                b.classList.toggle('act', b.getAttribute('data-v') === v)
             });
-            if (VT[v]) { 
-                document.getElementById('vTi').textContent = VT[v][0]; document.getElementById('vSu').textContent = VT[v][1] 
+            if (VT[v]) {
+                document.getElementById('vTi').textContent = VT[v][0]; document.getElementById('vSu').textContent = VT[v][1]
             }
-            var ct = document.getElementById('vc'); 
+            var ct = document.getElementById('vc');
             ct.innerHTML = '';
             if (typeof _Views[v] === 'function') _Views[v](ct);
             else ct.innerHTML = '<div class="gc rounded-xl p-8 text-center"><p class="text-textMuted">Seccion en desarrollo</p></div>'
@@ -1438,24 +1432,24 @@
                 CU = { role: role };
                 document.getElementById('loginScreen').style.display = 'none';
                 document.getElementById('app').style.display = 'block';
-                var a = document.getElementById('uAv'), 
-                n = document.getElementById('uNm'), 
-                r = document.getElementById('uRl');
+                var a = document.getElementById('uAv'),
+                    n = document.getElementById('uNm'),
+                    r = document.getElementById('uRl');
                 if (role === 'ingeniera') {
                     a.className = 'w-9 h-9 rounded-full bg-gradient-to-br from-primary to-primaryDark flex items-center justify-center text-sm font-bold text-white';
-                    a.textContent = 'SV'; 
-                    n.textContent = 'Ing. Sandra Vega'; 
+                    a.textContent = 'SV';
+                    n.textContent = 'Ing. Sandra Vega';
                     r.textContent = 'Ingeniera'
-                } 
+                }
                 else {
                     a.className = 'w-9 h-9 rounded-full bg-gradient-to-br from-accent to-accentDark flex items-center justify-center text-sm font-bold text-white';
-                    a.textContent = 'AX'; 
-                    n.textContent = 'Auxiliar'; 
+                    a.textContent = 'AX';
+                    n.textContent = 'Auxiliar';
                     r.textContent = 'Auxiliar'
                 }
                 var el = document.getElementById('cDate');
-                if (el) el.textContent = new Date().toLocaleDateString('es-ES', 
-                { year: 'numeric', month: 'long', day: 'numeric' });
+                if (el) el.textContent = new Date().toLocaleDateString('es-ES',
+                    { year: 'numeric', month: 'long', day: 'numeric' });
                 var bg = document.getElementById('tBadge');
                 if (bg) bg.textContent = DNAMES[new Date().getDay()];
                 BSB(); SV('dashboard');
@@ -1465,9 +1459,9 @@
                 document.getElementById('sbOverlay').addEventListener('click', closeSb);
                 document.addEventListener('keydown', function (ev) {
                     if (ev.key === 'Escape') {
-                        document.querySelectorAll('.mo.sh').forEach(function (m) { 
-                            m.classList.remove('sh') 
-                            });
+                        document.querySelectorAll('.mo.sh').forEach(function (m) {
+                            m.classList.remove('sh')
+                        });
                         var dr = document.getElementById('sDrp'); if (dr) dr.classList.remove('sh'); closeSb(); closeCustomDatePicker();
                     }
                     if (ev.ctrlKey || ev.metaKey) {
@@ -1535,20 +1529,20 @@
             return {
                 nx: 15,
                 cd: [
-                    { id: 1, n: 'Fisica', p: 'Jose Perez', s: 30, pr: ['Python', 'MATLAB'], t: 'tech', l: 'Lab A', d: 'Lunes', h: '6:00 a.m.', g: '5A' },
-                    { id: 2, n: 'Electronica', p: 'Roberto Diaz', s: 24, pr: ['Proteus', 'Arduino IDE'], t: 'tech', l: 'Lab A', d: 'Lunes', h: '6:30 p.m.', g: '6B' },
-                    { id: 3, n: 'Fisica', p: 'Jose Perez', s: 28, pr: ['Python', 'Simulaciones'], t: 'tech', l: 'Lab A', d: 'Viernes', h: '6:00 a.m.', g: '5A' },
-                    { id: 4, n: 'Electronica', p: 'Roberto Diaz', s: 22, pr: ['Proteus', 'Arduino IDE'], t: 'tech', l: 'Lab A', d: 'Viernes', h: '6:30 p.m.', g: '6B' },
-                    { id: 5, n: 'Quimica', p: 'Ana Rodriguez', s: 25, pr: ['ChemDraw', 'Labster'], t: 'lab', l: 'Lab B', d: 'Miercoles', h: '6:00 a.m.', g: '5A-5B' },
-                    { id: 6, n: 'Quimica', p: 'Ana Rodriguez', s: 25, pr: ['ChemDraw', 'Labster'], t: 'lab', l: 'Lab B', d: 'Martes', h: '6:30 p.m.', g: '6A' },
-                    { id: 7, n: 'Bioquimica', p: 'Maria Torres', s: 22, pr: ['Labster', 'PyMOL'], t: 'lab', l: 'Lab C', d: 'Lunes', h: '5:00 p.m.', g: '7A' },
-                    { id: 8, n: 'Programacion I', p: 'Carlos Mejia', s: 35, pr: ['Python', 'VS Code', 'Git'], t: 'tech', l: 'Lab D', d: 'Martes', h: '5:00 p.m.', g: '4A-4B' },
-                    { id: 9, n: 'Programacion I', p: 'Carlos Mejia', s: 33, pr: ['Python', 'VS Code', 'Git'], t: 'tech', l: 'Lab D', d: 'Jueves', h: '5:00 p.m.', g: '4C' },
-                    { id: 10, n: 'Base de Datos', p: 'Andres Vargas', s: 30, pr: ['MySQL', 'DBeaver'], t: 'tech', l: 'Lab D', d: 'Jueves', h: '6:30 p.m.', g: '6A' },
-                    { id: 11, n: 'Taller Diseno', p: 'Laura Sanchez', s: 20, pr: ['Illustrator', 'Photoshop'], t: 'other', l: 'Lab E', d: 'Sabado', h: '5:00 p.m.', g: '5A-6B' },
-                    { id: 12, n: 'Analisis Datos', p: 'Diana Lopez', s: 28, pr: ['Python', 'Pandas', 'Jupyter'], t: 'tech', l: 'Lab E', d: 'Martes', h: '8:15 p.m.', g: '7B' },
-                    { id: 13, n: 'Investigacion Biblio.', p: 'Pedro Gil', s: 15, pr: ['Google Scholar', 'Mendeley'], t: 'biblio', l: 'Lab F', d: 'Miercoles', h: '5:00 p.m.', g: '8A' },
-                    { id: 14, n: 'Diseno Grafico Adv.', p: 'Laura Sanchez', s: 18, pr: ['After Effects', 'Premiere'], t: 'other', l: 'Lab F', d: 'Jueves', h: '8:15 p.m.', g: '6A-7A' }
+                    { id: 1, n: 'Fisica', p: 'Jose Perez', s: 30, pr: ['Python', 'MATLAB'], t: 'Teórico-Práctico', l: 'Lab A', d: 'Lunes', h: '6:00 a.m.', g: '5A' },
+                    { id: 2, n: 'Electronica', p: 'Roberto Diaz', s: 24, pr: ['Proteus', 'Arduino IDE'], t: 'Práctico', l: 'Lab A', d: 'Lunes', h: '6:30 p.m.', g: '6B' },
+                    { id: 3, n: 'Fisica', p: 'Jose Perez', s: 28, pr: ['Python', 'Simulaciones'], t: 'Teórico-Práctico', l: 'Lab A', d: 'Viernes', h: '6:00 a.m.', g: '5A' },
+                    { id: 4, n: 'Electronica', p: 'Roberto Diaz', s: 22, pr: ['Proteus', 'Arduino IDE'], t: 'Práctico', l: 'Lab A', d: 'Viernes', h: '6:30 p.m.', g: '6B' },
+                    { id: 5, n: 'Quimica', p: 'Ana Rodriguez', s: 25, pr: ['ChemDraw', 'Labster'], t: 'Teórico-Práctico', l: 'Lab B', d: 'Miercoles', h: '6:00 a.m.', g: '5A-5B' },
+                    { id: 6, n: 'Quimica', p: 'Ana Rodriguez', s: 25, pr: ['ChemDraw', 'Labster'], t: 'Teórico-Práctico', l: 'Lab B', d: 'Martes', h: '6:30 p.m.', g: '6A' },
+                    { id: 7, n: 'Bioquimica', p: 'Maria Torres', s: 22, pr: ['Labster', 'PyMOL'], t: 'Teórico-Práctico', l: 'Lab C', d: 'Lunes', h: '5:00 p.m.', g: '7A' },
+                    { id: 8, n: 'Programacion I', p: 'Carlos Mejia', s: 35, pr: ['Python', 'VS Code', 'Git'], t: 'Práctico', l: 'Lab D', d: 'Martes', h: '5:00 p.m.', g: '4A-4B' },
+                    { id: 9, n: 'Programacion I', p: 'Carlos Mejia', s: 33, pr: ['Python', 'VS Code', 'Git'], t: 'Práctico', l: 'Lab D', d: 'Jueves', h: '5:00 p.m.', g: '4C' },
+                    { id: 10, n: 'Base de Datos', p: 'Andres Vargas', s: 30, pr: ['MySQL', 'DBeaver'], t: 'Práctico', l: 'Lab D', d: 'Jueves', h: '6:30 p.m.', g: '6A' },
+                    { id: 11, n: 'Taller Diseno', p: 'Laura Sanchez', s: 20, pr: ['Illustrator', 'Photoshop'], t: 'Práctico', l: 'Lab E', d: 'Sabado', h: '5:00 p.m.', g: '5A-6B' },
+                    { id: 12, n: 'Analisis Datos', p: 'Diana Lopez', s: 28, pr: ['Python', 'Pandas', 'Jupyter'], t: 'Teórico-Práctico', l: 'Lab E', d: 'Martes', h: '8:15 p.m.', g: '7B' },
+                    { id: 13, n: 'Investigacion Biblio.', p: 'Pedro Gil', s: 15, pr: ['Google Scholar', 'Mendeley'], t: 'Teórico', l: 'Lab F', d: 'Miercoles', h: '5:00 p.m.', g: '8A' },
+                    { id: 14, n: 'Diseno Grafico Adv.', p: 'Laura Sanchez', s: 18, pr: ['After Effects', 'Premiere'], t: 'Práctico', l: 'Lab F', d: 'Jueves', h: '8:15 p.m.', g: '6A-7A' }
                 ],
                 dd: [
                     { c: '1098765432', n: 'Jose Perez', e: 'jose.perez@uni.edu', t: '3001234567', f: 'Ingenieria' },
@@ -1562,16 +1556,16 @@
                     { c: '1098765440', n: 'Pedro Gil', e: 'pedro.gil@uni.edu', t: '3009012345', f: 'Investigacion' }
                 ],
                 md: [
-                    { co: 'FIS-101', no: 'Fisica', pr: 'Ing. Sistemas', se: 3, cr: 3 },
-                    { co: 'ELE-201', no: 'Electronica', pr: 'Ing. Electronica', se: 4, cr: 4 },
-                    { co: 'QUI-101', no: 'Quimica', pr: 'Ing. Quimica', se: 2, cr: 4 },
-                    { co: 'BIO-301', no: 'Bioquimica', pr: 'Ing. Quimica', se: 5, cr: 3 },
-                    { co: 'PRO-101', no: 'Programacion I', pr: 'Ing. Sistemas', se: 2, cr: 4 },
-                    { co: 'BDD-301', no: 'Base de Datos', pr: 'Ing. Sistemas', se: 5, cr: 3 },
-                    { co: 'DIS-201', no: 'Taller Diseno', pr: 'Diseno Grafico', se: 4, cr: 2 },
-                    { co: 'ADA-401', no: 'Analisis Datos', pr: 'Ing. Sistemas', se: 7, cr: 3 },
-                    { co: 'IBG-501', no: 'Investigacion Biblio.', pr: 'Investigacion', se: 9, cr: 2 },
-                    { co: 'DGA-401', no: 'Diseno Grafico Adv.', pr: 'Diseno Grafico', se: 7, cr: 3 }
+                    { co: 'FIS-101', no: 'Fisica', pr: 'Ing. Sistemas', tipo: 'Teórico-Práctico', horas: 4, est: 30 },
+                    { co: 'ELE-201', no: 'Electronica', pr: 'Ing. Electronica', tipo: 'Práctico', horas: 6, est: 24 },
+                    { co: 'QUI-101', no: 'Quimica', pr: 'Ing. Quimica', tipo: 'Teórico-Práctico', horas: 4, est: 25 },
+                    { co: 'BIO-301', no: 'Bioquimica', pr: 'Ing. Quimica', tipo: 'Teórico-Práctico', horas: 3, est: 22 },
+                    { co: 'PRO-101', no: 'Programacion I', pr: 'Ing. Sistemas', tipo: 'Práctico', horas: 6, est: 35 },
+                    { co: 'BDD-301', no: 'Base de Datos', pr: 'Ing. Sistemas', tipo: 'Práctico', horas: 4, est: 30 },
+                    { co: 'DIS-201', no: 'Taller Diseno', pr: 'Diseno Grafico', tipo: 'Práctico', horas: 4, est: 20 },
+                    { co: 'ADA-401', no: 'Analisis Datos', pr: 'Ing. Sistemas', tipo: 'Teórico-Práctico', horas: 4, est: 28 },
+                    { co: 'IBG-501', no: 'Investigacion Biblio.', pr: 'Investigacion', tipo: 'Teórico', horas: 2, est: 15 },
+                    { co: 'DGA-401', no: 'Diseno Grafico Adv.', pr: 'Diseno Grafico', tipo: 'Práctico', horas: 4, est: 18 }
                 ],
                 eq: genEquip()
             }
@@ -2029,7 +2023,7 @@
             b.querySelectorAll('.dc2').forEach(function (x) { x.addEventListener('click', function () { CD = CD.filter(function (c) { return c.id !== parseInt(x.getAttribute('data-id'), 10) }); saveData(); RCB(); Toast('Eliminada', 'error') }) })
         }
         function MAC() {
-            var md = CMod('mAC', '<div class="flex justify-between mb-5"><h3 class="font-display font-bold text-lg text-textMain">Anadir Clase</h3>' + mcl('mAC') + '</div><div class="space-y-3"><div><label class="block text-xs text-textSec mb-1">Nombre</label><input id="fN" class="fi w-full rounded-lg px-3 py-2 text-sm"></div><div class="grid grid-cols-3 gap-3"><div><label class="block text-xs text-textSec mb-1">Grupo</label><input id="fG" class="fi w-full rounded-lg px-3 py-2 text-sm" placeholder="5A"></div><div><label class="block text-xs text-textSec mb-1">Estudiantes (Opcional)</label><input type="number" id="fStud" class="fi w-full rounded-lg px-3 py-2 text-sm" min="0"></div><div><label class="block text-xs text-textSec mb-1">Tipo</label><select id="fT" class="fi w-full rounded-lg px-3 py-2 text-sm">' + TO2('tech') + '</select></div></div><div class="grid grid-cols-3 gap-3"><div><label class="block text-xs text-textSec mb-1">Lab</label><select id="fL" class="fi w-full rounded-lg px-3 py-2 text-sm">' + LO2() + '</select></div><div><label class="block text-xs text-textSec mb-1">Dia</label><select id="fD" class="fi w-full rounded-lg px-3 py-2 text-sm">' + DO2() + '</select></div><div><label class="block text-xs text-textSec mb-1">Hora</label><select id="fH" class="fi w-full rounded-lg px-3 py-2 text-sm">' + HO2() + '</select></div></div><div class="grid grid-cols-2 gap-3"><div><label class="block text-xs text-textSec mb-1">Profesor</label><input id="fP" class="fi w-full rounded-lg px-3 py-2 text-sm"></div><div><label class="block text-xs text-textSec mb-1">Programas (coma)</label><input id="fPr" class="fi w-full rounded-lg px-3 py-2 text-sm"></div></div><div class="flex flex-wrap items-center gap-2 mt-2 p-3 rounded-lg bg-base/40 border border-border"><input type="checkbox" id="fBw" class="w-4 h-4 rounded cursor-pointer"><label for="fBw" class="text-sm text-textMain cursor-pointer flex-1">Clase Quincenal</label><div class="relative flex-1 min-w-[150px]"><input type="text" id="fBwStart" class="fi w-full rounded-lg px-3 py-1.5 text-xs cursor-pointer pr-8" placeholder="Seleccionar..." readonly><i class="fas fa-calendar absolute right-3 top-1/2 -translate-y-1/2 text-textMuted pointer-events-none text-xs"></i></div></div><div class="flex gap-3 pt-2"><button class="mx flex-1 bg2 px-4 py-2.5 rounded-lg text-sm font-medium">Cancelar</button><button id="sAC" class="flex-1 bp px-4 py-2.5 rounded-lg text-sm font-medium">Anadir</button></div></div>');
+            var md = CMod('mAC', '<div class="flex justify-between mb-5"><h3 class="font-display font-bold text-lg text-textMain">Anadir Clase</h3>' + mcl('mAC') + '</div><div class="space-y-3"><div><label class="block text-xs text-textSec mb-1">Nombre</label><input id="fN" class="fi w-full rounded-lg px-3 py-2 text-sm"></div><div class="grid grid-cols-3 gap-3"><div><label class="block text-xs text-textSec mb-1">Grupo</label><input id="fG" class="fi w-full rounded-lg px-3 py-2 text-sm" placeholder="5A"></div><div><label class="block text-xs text-textSec mb-1">Estudiantes (Opcional)</label><input type="number" id="fStud" class="fi w-full rounded-lg px-3 py-2 text-sm" min="0"></div><div><label class="block text-xs text-textSec mb-1">Tipo</label><select id="fT" class="fi w-full rounded-lg px-3 py-2 text-sm">' + TO2('Teórico-Práctico') + '</select></div></div><div class="grid grid-cols-3 gap-3"><div><label class="block text-xs text-textSec mb-1">Lab</label><select id="fL" class="fi w-full rounded-lg px-3 py-2 text-sm">' + LO2() + '</select></div><div><label class="block text-xs text-textSec mb-1">Dia</label><select id="fD" class="fi w-full rounded-lg px-3 py-2 text-sm">' + DO2() + '</select></div><div><label class="block text-xs text-textSec mb-1">Hora</label><select id="fH" class="fi w-full rounded-lg px-3 py-2 text-sm">' + HO2() + '</select></div></div><div class="grid grid-cols-2 gap-3"><div><label class="block text-xs text-textSec mb-1">Profesor</label><input id="fP" class="fi w-full rounded-lg px-3 py-2 text-sm"></div><div><label class="block text-xs text-textSec mb-1">Programas (coma)</label><input id="fPr" class="fi w-full rounded-lg px-3 py-2 text-sm"></div></div><div class="flex flex-wrap items-center gap-2 mt-2 p-3 rounded-lg bg-base/40 border border-border"><input type="checkbox" id="fBw" class="w-4 h-4 rounded cursor-pointer"><label for="fBw" class="text-sm text-textMain cursor-pointer flex-1">Clase Quincenal</label><div class="relative flex-1 min-w-[150px]"><input type="text" id="fBwStart" class="fi w-full rounded-lg px-3 py-1.5 text-xs cursor-pointer pr-8" placeholder="Seleccionar..." readonly><i class="fas fa-calendar absolute right-3 top-1/2 -translate-y-1/2 text-textMuted pointer-events-none text-xs"></i></div></div><div class="flex gap-3 pt-2"><button class="mx flex-1 bg2 px-4 py-2.5 rounded-lg text-sm font-medium">Cancelar</button><button id="sAC" class="flex-1 bp px-4 py-2.5 rounded-lg text-sm font-medium">Anadir</button></div></div>');
             md.querySelector('.mx').addEventListener('click', function () { CM('mAC') });
             var fBw = document.getElementById('fBw');
             var fBwStart = document.getElementById('fBwStart');
@@ -2177,8 +2171,7 @@
             var fl = MD.filter(function (m) { return !q || m.no.toLowerCase().indexOf(q) !== -1 || m.co.toLowerCase().indexOf(q) !== -1 || m.pr.toLowerCase().indexOf(q) !== -1 });
             var g = document.getElementById('mGrid'); if (!g) return; var h = '';
             fl.forEach(function (m, j) {
-                var cd = CD.filter(function (c) { return c.n === m.no }); var tp = 0; cd.forEach(function (c) { tp += c.s });
-                h += '<div class="dc rounded-xl p-4 ra" style="animation-delay:' + (j * 30) + 'ms"><div class="flex items-start justify-between mb-3"><div><span class="font-mono text-xs text-primary font-semibold">' + E(m.co) + '</span><h4 class="font-display font-bold text-sm text-textMain mt-0.5">' + E(m.no) + '</h4></div><div class="flex gap-1">' + (ie ? '<button class="emh text-info p-1 bg-transparent border-none cursor-pointer" data-co="' + E(m.co) + '"><i class="fas fa-pen text-xs"></i></button><button class="dmh text-danger p-1 bg-transparent border-none cursor-pointer" data-co="' + E(m.co) + '"><i class="fas fa-trash text-xs"></i></button>' : '') + '</div></div><div class="space-y-1.5 text-xs"><div class="flex justify-between"><span class="text-textSec">Programa</span><span class="text-textMain font-medium">' + E(m.pr) + '</span></div><div class="flex justify-between"><span class="text-textSec">Semestre</span><span class="text-textMain font-medium">' + m.se + '</span></div><div class="flex justify-between"><span class="text-textSec">Creditos</span><span class="text-textMain font-medium">' + m.cr + '</span></div><div class="flex justify-between"><span class="text-textSec">Clases/sem</span><span class="text-textMain font-medium">' + cd.length + '</span></div>' + (tp > 0 ? '<div class="flex justify-between pt-1 border-t border-border/40"><span class="text-textSec">Total est.</span><span class="text-accent font-semibold">' + tp + '</span></div>' : '') + '</div></div>'
+                h += '<div class="dc rounded-xl p-4 ra" style="animation-delay:' + (j * 30) + 'ms"><div class="flex items-start justify-between mb-3"><div><span class="font-mono text-xs text-primary font-semibold">' + E(m.co) + '</span><h4 class="font-display font-bold text-sm text-textMain mt-0.5">' + E(m.no) + '</h4></div><div class="flex gap-1">' + (ie ? '<button class="emh text-info p-1 bg-transparent border-none cursor-pointer" data-co="' + E(m.co) + '"><i class="fas fa-pen text-xs"></i></button><button class="dmh text-danger p-1 bg-transparent border-none cursor-pointer" data-co="' + E(m.co) + '"><i class="fas fa-trash text-xs"></i></button>' : '') + '</div></div><div class="space-y-1.5 text-xs"><div class="flex justify-between"><span class="text-textSec">Programa</span><span class="text-textMain font-medium">' + E(m.pr) + '</span></div><div class="flex justify-between"><span class="text-textSec">Tipo</span><span class="text-textMain font-medium">' + E(m.tipo || 'N/A') + '</span></div><div class="flex justify-between"><span class="text-textSec">Horas/sem</span><span class="text-textMain font-medium">' + (m.horas || 0) + ' h</span></div><div class="flex justify-between pt-1 border-t border-border/40"><span class="text-textSec">Total est.</span><span class="text-accent font-semibold">' + (m.est || 0) + '</span></div></div></div>'
             });
             if (!fl.length) h = '<div class="col-span-full gc rounded-xl p-8 text-center"><p class="text-textMuted text-sm">Sin resultados</p></div>';
             g.innerHTML = h;
@@ -2193,25 +2186,35 @@
             })
         }
         function MAM() {
-            var md = CMod('mAM', '<div class="flex justify-between mb-5"><h3 class="font-display font-bold text-lg text-textMain">Agregar Materia</h3>' + mcl('mAM') + '</div><div class="space-y-3"><div class="grid grid-cols-2 gap-3"><div><label class="block text-xs text-textSec mb-1">Codigo</label><input id="aCo" class="fi w-full rounded-lg px-3 py-2 text-sm" placeholder="PRO-101"></div><div><label class="block text-xs text-textSec mb-1">Nome</label><input id="aNo" class="fi w-full rounded-lg px-3 py-2 text-sm"></div></div><div class="grid grid-cols-3 gap-3"><div><label class="block text-xs text-textSec mb-1">Programa</label><input id="aPr" class="fi w-full rounded-lg px-3 py-2 text-sm"></div><div><label class="block text-xs text-textSec mb-1">Semestre</label><input type="number" id="aSe" class="fi w-full rounded-lg px-3 py-2 text-sm" min="1"></div><div><label class="block text-xs text-textSec mb-1">Creditos</label><input type="number" id="aCr" class="fi w-full rounded-lg px-3 py-2 text-sm" min="1"></div></div><div class="flex gap-3 pt-2"><button class="mx flex-1 bg2 px-4 py-2.5 rounded-lg text-sm font-medium">Cancelar</button><button id="sAM" class="flex-1 bp px-4 py-2.5 rounded-lg text-sm font-medium">Agregar</button></div></div>');
+            var md = CMod('mAM', '<div class="flex justify-between mb-5"><h3 class="font-display font-bold text-lg text-textMain">Agregar Materia</h3>' + mcl('mAM') + '</div><div class="space-y-3"><div class="grid grid-cols-2 gap-3"><div><label class="block text-xs text-textSec mb-1">Código</label><input id="aCo" class="fi w-full rounded-lg px-3 py-2 text-sm" placeholder="PRO-101"></div><div><label class="block text-xs text-textSec mb-1">Nombre</label><input id="aNo" class="fi w-full rounded-lg px-3 py-2 text-sm"></div></div><div class="grid grid-cols-2 gap-3"><div><label class="block text-xs text-textSec mb-1">Programa</label><input id="aPr" class="fi w-full rounded-lg px-3 py-2 text-sm"></div><div><label class="block text-xs text-textSec mb-1">Tipo de Materia</label><select id="aTipo" class="fi w-full rounded-lg px-3 py-2 text-sm"><option>Teórico</option><option>Práctico</option><option selected>Teórico-Práctico</option></select></div></div><div class="grid grid-cols-2 gap-3"><div><label class="block text-xs text-textSec mb-1">Intensidad Horaria (h/sem)</label><input type="number" id="aHoras" class="fi w-full rounded-lg px-3 py-2 text-sm" min="1" placeholder="4"></div><div><label class="block text-xs text-textSec mb-1">Total Estudiantes</label><input type="number" id="aEst" class="fi w-full rounded-lg px-3 py-2 text-sm" min="0"></div></div><div class="flex gap-3 pt-2"><button class="mx flex-1 bg2 px-4 py-2.5 rounded-lg text-sm font-medium">Cancelar</button><button id="sAM" class="flex-1 bp px-4 py-2.5 rounded-lg text-sm font-medium">Agregar</button></div></div>');
             md.querySelector('.mx').addEventListener('click', function () { CM('mAM') });
             document.getElementById('sAM').addEventListener('click', function () {
-                var co = document.getElementById('aCo').value.trim(), no = document.getElementById('aNo').value.trim(), pr = document.getElementById('aPr').value.trim(), se = parseInt(document.getElementById('aSe').value) || 0, cr = parseInt(document.getElementById('aCr').value) || 0;
-                if (!co || !no || !pr || se <= 0 || cr <= 0) { Toast('Completa campos', 'warning'); return }
+                var co = document.getElementById('aCo').value.trim(), no = document.getElementById('aNo').value.trim(), pr = document.getElementById('aPr').value.trim();
+                var tipo = document.getElementById('aTipo').value;
+                var horas = parseInt(document.getElementById('aHoras').value) || 0;
+                var est = parseInt(document.getElementById('aEst').value) || 0;
+                if (!co || !no || !pr) { Toast('Completa campos', 'warning'); return }
                 if (MD.some(function (m) { return m.co === co })) { Toast('Codigo existe', 'error'); return }
-                MD.push({ co: co, no: no, pr: pr, se: se, cr: cr });
+                MD.push({ co: co, no: no, pr: pr, tipo: tipo, horas: horas, est: est });
                 saveData(); CM('mAM'); RMGB(); Toast('Materia agregada')
             })
         }
         function MEM(co) {
             var m = null; MD.forEach(function (x) { if (x.co === co) m = x }); if (!m) return;
-            var md = CMod('mEM', '<div class="flex justify-between mb-5"><h3 class="font-display font-bold text-lg text-textMain">Editar Materia</h3>' + mcl('mEM') + '</div><div class="space-y-3"><div class="grid grid-cols-2 gap-3"><div><label class="block text-xs text-textSec mb-1">Codigo</label><input id="eCo" class="fi w-full rounded-lg px-3 py-2 text-sm" value="' + E(m.co) + '"></div><div><label class="block text-xs text-textSec mb-1">Nome</label><input id="eNo" class="fi w-full rounded-lg px-3 py-2 text-sm" value="' + E(m.no) + '"></div></div><div class="grid grid-cols-3 gap-3"><div><label class="block text-xs text-textSec mb-1">Programa</label><input id="ePr" class="fi w-full rounded-lg px-3 py-2 text-sm" value="' + E(m.pr) + '"></div><div><label class="block text-xs text-textSec mb-1">Semestre</label><input type="number" id="eSe" class="fi w-full rounded-lg px-3 py-2 text-sm" min="1" value="' + m.se + '"></div><div><label class="block text-xs text-textSec mb-1">Creditos</label><input type="number" id="eCr" class="fi w-full rounded-lg px-3 py-2 text-sm" min="1" value="' + m.cr + '"></div></div><div class="flex gap-3 pt-2"><button class="mx flex-1 bg2 px-4 py-2.5 rounded-lg text-sm font-medium">Cancelar</button><button id="sEM" class="flex-1 bi px-4 py-2.5 rounded-lg text-sm font-medium">Guardar</button></div></div>');
+            var md = CMod('mEM', '<div class="flex justify-between mb-5"><h3 class="font-display font-bold text-lg text-textMain">Editar Materia</h3>' + mcl('mEM') + '</div><div class="space-y-3"><div class="grid grid-cols-2 gap-3"><div><label class="block text-xs text-textSec mb-1">Código</label><input id="eCo" class="fi w-full rounded-lg px-3 py-2 text-sm" value="' + E(m.co) + '"></div><div><label class="block text-xs text-textSec mb-1">Nombre</label><input id="eNo" class="fi w-full rounded-lg px-3 py-2 text-sm" value="' + E(m.no) + '"></div></div><div class="grid grid-cols-2 gap-3"><div><label class="block text-xs text-textSec mb-1">Programa</label><input id="ePr" class="fi w-full rounded-lg px-3 py-2 text-sm" value="' + E(m.pr) + '"></div><div><label class="block text-xs text-textSec mb-1">Tipo de Materia</label><select id="eTipo" class="fi w-full rounded-lg px-3 py-2 text-sm"> \
+                    <option ' + (m.tipo === 'Teórico' ? 'selected' : '') + '>Teórico</option> \
+                    <option ' + (m.tipo === 'Práctico' ? 'selected' : '') + '>Práctico</option> \
+                    <option ' + (m.tipo === 'Teórico-Práctico' ? 'selected' : '') + '>Teórico-Práctico</option> \
+                </select></div></div><div class="grid grid-cols-2 gap-3"><div><label class="block text-xs text-textSec mb-1">Intensidad Horaria (h/sem)</label><input type="number" id="eHoras" class="fi w-full rounded-lg px-3 py-2 text-sm" min="1" value="' + (m.horas || 0) + '"></div><div><label class="block text-xs text-textSec mb-1">Total Estudiantes</label><input type="number" id="eEst" class="fi w-full rounded-lg px-3 py-2 text-sm" min="0" value="' + (m.est || 0) + '"></div></div><div class="flex gap-3 pt-2"><button class="mx flex-1 bg2 px-4 py-2.5 rounded-lg text-sm font-medium">Cancelar</button><button id="sEM" class="flex-1 bi px-4 py-2.5 rounded-lg text-sm font-medium">Guardar</button></div></div>');
             md.querySelector('.mx').addEventListener('click', function () { CM('mEM') });
             document.getElementById('sEM').addEventListener('click', function () {
                 var nc = document.getElementById('eCo').value.trim(), nn = document.getElementById('eNo').value.trim();
                 if (!nc || !nn) { Toast('Completa', 'warning'); return }
                 if (nc !== co && MD.some(function (x) { return x.co === nc })) { Toast('Codigo existe', 'error'); return }
-                m.co = nc; m.no = nn; m.pr = document.getElementById('ePr').value.trim(); m.se = parseInt(document.getElementById('eSe').value) || 1; m.cr = parseInt(document.getElementById('eCr').value) || 1;
+                m.co = nc; m.no = nn; m.pr = document.getElementById('ePr').value.trim();
+                m.tipo = document.getElementById('eTipo').value;
+                m.horas = parseInt(document.getElementById('eHoras').value) || 0;
+                m.est = parseInt(document.getElementById('eEst').value) || 0;
                 saveData(); CM('mEM'); RMGB(); Toast('Actualizada')
             })
         }
@@ -2221,20 +2224,22 @@
             document.getElementById('dmMat').addEventListener('change', RDMR)
         }
         function RDMR() {
-            var dn = (document.getElementById('dmDoc').value || '').trim(), mn = (document.getElementById('dmMat').value || '').trim(), 
-            res = document.getElementById('dmRes');
-            if (!dn && !mn) { res.innerHTML = '<div class="gc rounded-xl p-8 text-center"><p class="text-textMuted text-sm">Selecciona un docente o materia</p></div>'; 
-            return }
-            var fl = CD.filter(function (c) { 
-                if (dn && c.p !== dn) return false; 
-                if (mn && c.n !== mn) return false; 
-                return true 
-            }).sort(function (a, b) { 
-                return H2M(a.h) - H2M(b.h) 
+            var dn = (document.getElementById('dmDoc').value || '').trim(), mn = (document.getElementById('dmMat').value || '').trim(),
+                res = document.getElementById('dmRes');
+            if (!dn && !mn) {
+                res.innerHTML = '<div class="gc rounded-xl p-8 text-center"><p class="text-textMuted text-sm">Selecciona un docente o materia</p></div>';
+                return
+            }
+            var fl = CD.filter(function (c) {
+                if (dn && c.p !== dn) return false;
+                if (mn && c.n !== mn) return false;
+                return true
+            }).sort(function (a, b) {
+                return H2M(a.h) - H2M(b.h)
             });
             var h = '<div class="gc rounded-xl p-5"><div class="flex items-center justify-between mb-4"><h4 class="font-display font-semibold text-textMain text-sm">Resultados</h4><span class="text-xs px-2 py-0.5 rounded-full bg-primary/10 text-primary border border-primary/20">' + fl.length + ' clases</span></div>';
-            if (!fl.length) { 
-                h += '<p class="text-textMuted text-sm text-center py-6">Sin resultados</p>' 
+            if (!fl.length) {
+                h += '<p class="text-textMuted text-sm text-center py-6">Sin resultados</p>'
             }
             else {
                 h += '<div class="space-y-2">';
@@ -2244,104 +2249,104 @@
                 h += '</div>'
             }
             h += '</div>'; res.innerHTML = h;
-            res.querySelectorAll('[data-prof]').forEach(function (el) { 
-                el.addEventListener('click', 
-                function () { 
-                    FST(el.getAttribute('data-prof')) 
-                }) 
+            res.querySelectorAll('[data-prof]').forEach(function (el) {
+                el.addEventListener('click',
+                    function () {
+                        FST(el.getAttribute('data-prof'))
+                    })
             })
         }
         function RRV(ct) {
-            var now = new Date(), 
-            yr = now.getFullYear(), 
-            mo = now.getMonth();
-            ct.innerHTML = '<div class="flex flex-wrap items-center gap-3 mb-4"><div class="flex items-center gap-2"><button id="rvPrev" class="bg2 px-3 py-2 rounded-lg text-sm"><i class="fas fa-chevron-left"></i></button><h3 id="rvTitle" class="font-display font-bold text-base text-textMain min-w-[180px] text-center"></h3><button id="rvNext" class="bg2 px-3 py-2 rounded-lg text-sm"><i class="fas fa-chevron-right"></i></button></div><div class="flex gap-1 flex-wrap">' + LABSEQ.map(function (l) { 
-                return '<button class="rvl lbb text-xs" data-l="' + l + '"><span class="w-2 h-2 rounded-full" style="background:' + LC[l].d + '"></span>' + l + '</button>' 
+            var now = new Date(),
+                yr = now.getFullYear(),
+                mo = now.getMonth();
+            ct.innerHTML = '<div class="flex flex-wrap items-center gap-3 mb-4"><div class="flex items-center gap-2"><button id="rvPrev" class="bg2 px-3 py-2 rounded-lg text-sm"><i class="fas fa-chevron-left"></i></button><h3 id="rvTitle" class="font-display font-bold text-base text-textMain min-w-[180px] text-center"></h3><button id="rvNext" class="bg2 px-3 py-2 rounded-lg text-sm"><i class="fas fa-chevron-right"></i></button></div><div class="flex gap-1 flex-wrap">' + LABSEQ.map(function (l) {
+                return '<button class="rvl lbb text-xs" data-l="' + l + '"><span class="w-2 h-2 rounded-full" style="background:' + LC[l].d + '"></span>' + l + '</button>'
             })
-            .join('') + '</div><button id="btnPDF" class="ml-auto bp text-sm px-3 py-2 rounded-lg flex items-center gap-2 font-medium" title="Descargar PDF"><i class="fas fa-file-pdf text-xs"></i> <span class="hidden sm:inline">Descargar PDF</span></button><div id="rvLeg" class="flex gap-2 text-xs text-textMuted"></div></div><div class="rounded-xl overflow-hidden border border-border/50"><div class="overflow-x-auto"><div id="rvTable" class="min-w-[800px]"></div></div></div><div id="rvPrintInfo" class="print-only"></div>';
+                .join('') + '</div><button id="btnPDF" class="ml-auto bp text-sm px-3 py-2 rounded-lg flex items-center gap-2 font-medium" title="Descargar PDF"><i class="fas fa-file-pdf text-xs"></i> <span class="hidden sm:inline">Descargar PDF</span></button><div id="rvLeg" class="flex gap-2 text-xs text-textMuted"></div></div><div class="rounded-xl overflow-hidden border border-border/50"><div class="overflow-x-auto"><div id="rvTable" class="min-w-[800px]"></div></div></div><div id="rvPrintInfo" class="print-only"></div>';
             var rvl = null;
-            ct.querySelectorAll('.rvl').forEach(function (b) { 
-                b.addEventListener('click', function () { 
-                    var l = b.getAttribute('data-l'); 
-                    if (rvl === l) { 
-                        rvl = null; 
-                        b.classList.remove('act') 
-                    } 
-                    else { 
-                        ct.querySelectorAll('.rvl').forEach(function (x) { 
-                            x.classList.remove('act') 
-                        }); 
-                        rvl = l; 
-                        b.classList.add('act') 
-                    } 
-                    RVRender(yr, mo, rvl) 
-                }) 
+            ct.querySelectorAll('.rvl').forEach(function (b) {
+                b.addEventListener('click', function () {
+                    var l = b.getAttribute('data-l');
+                    if (rvl === l) {
+                        rvl = null;
+                        b.classList.remove('act')
+                    }
+                    else {
+                        ct.querySelectorAll('.rvl').forEach(function (x) {
+                            x.classList.remove('act')
+                        });
+                        rvl = l;
+                        b.classList.add('act')
+                    }
+                    RVRender(yr, mo, rvl)
+                })
             });
-            var checkNextButton = function (cYr, cMo) { 
-                var btnN = document.getElementById('rvNext'); 
-                var nowR = new Date(); 
-                var rYr = nowR.getFullYear(), 
-                rMo = nowR.getMonth(); 
-                if (cYr > rYr || (cYr === rYr && cMo >= rMo)) { 
-                    btnN.disabled = true 
-                } 
-                    else { 
-                        btnN.disabled = false 
-                    } 
-                };
-            document.getElementById('rvPrev').addEventListener('click', function () { 
-                mo--; 
-                if (mo < 0) { mo = 11; yr-- } RVRender(yr, mo, rvl); 
-            checkNextButton(yr, mo) 
-        });
-            document.getElementById('rvNext').addEventListener('click', function () { 
-                var nowR = new Date(); 
-                var rYr = nowR.getFullYear(), 
-                rMo = nowR.getMonth(); 
-                if (yr > rYr || (yr === rYr && mo >= rMo)) { 
-                    Toast('No se puede ver meses futuros', 'warning'); return 
-                } 
-                mo++; 
-                if (mo > 11) { 
-                    mo = 0; yr++ 
-                } 
-                RVRender(yr, mo, rvl); checkNextButton(yr, mo) 
+            var checkNextButton = function (cYr, cMo) {
+                var btnN = document.getElementById('rvNext');
+                var nowR = new Date();
+                var rYr = nowR.getFullYear(),
+                    rMo = nowR.getMonth();
+                if (cYr > rYr || (cYr === rYr && cMo >= rMo)) {
+                    btnN.disabled = true
+                }
+                else {
+                    btnN.disabled = false
+                }
+            };
+            document.getElementById('rvPrev').addEventListener('click', function () {
+                mo--;
+                if (mo < 0) { mo = 11; yr-- } RVRender(yr, mo, rvl);
+                checkNextButton(yr, mo)
+            });
+            document.getElementById('rvNext').addEventListener('click', function () {
+                var nowR = new Date();
+                var rYr = nowR.getFullYear(),
+                    rMo = nowR.getMonth();
+                if (yr > rYr || (yr === rYr && mo >= rMo)) {
+                    Toast('No se puede ver meses futuros', 'warning'); return
+                }
+                mo++;
+                if (mo > 11) {
+                    mo = 0; yr++
+                }
+                RVRender(yr, mo, rvl); checkNextButton(yr, mo)
             });
             document.getElementById('btnPDF').addEventListener('click', function () {
                 var existingPrint = document.getElementById('printArea'); if (existingPrint) existingPrint.remove();
                 var printArea = document.createElement('div'); printArea.id = 'printArea';
-                var classesToPrint = CD.filter(function (c) { 
-                    if (rvl && c.l !== rvl) return false; 
-                    return true; 
+                var classesToPrint = CD.filter(function (c) {
+                    if (rvl && c.l !== rvl) return false;
+                    return true;
                 });
-                var uniqueHours = []; classesToPrint.forEach(function (c) { 
-                    if (uniqueHours.indexOf(c.h) === -1) uniqueHours.push(c.h); 
+                var uniqueHours = []; classesToPrint.forEach(function (c) {
+                    if (uniqueHours.indexOf(c.h) === -1) uniqueHours.push(c.h);
 
                 });
-                uniqueHours.sort(function (a, b) { 
-                    return H2M(a) - H2M(b); 
+                uniqueHours.sort(function (a, b) {
+                    return H2M(a) - H2M(b);
                 });
                 var html = '<h2>Horario Semanal de Clases' + (rvl ? ' - ' + rvl : ' - Todos los Laboratorios') + '</h2>';
                 html += '<table>'; html += '<thead><tr><th style="width:8%;">Hora</th>';
-                DAYS.forEach(function (day) { 
-                    html += '<th>' + day + '</th>'; 
+                DAYS.forEach(function (day) {
+                    html += '<th>' + day + '</th>';
                 });
                 html += '</tr></thead><tbody>';
-                if (uniqueHours.length === 0) { 
-                    html += '<tr><td colspan="7" style="text-align:center;">No hay clases registradas.</td></tr>'; 
+                if (uniqueHours.length === 0) {
+                    html += '<tr><td colspan="7" style="text-align:center;">No hay clases registradas.</td></tr>';
                 }
                 else {
                     uniqueHours.forEach(function (hr) {
                         html += '<tr><td style="font-weight:bold; text-align:center;">' + hr + '</td>';
                         DAYS.forEach(function (day) {
-                            html += '<td>'; 
-                                var dayClasses = classesToPrint.filter(function (c) { 
-                                return c.d === day && c.h === hr; 
+                            html += '<td>';
+                            var dayClasses = classesToPrint.filter(function (c) {
+                                return c.d === day && c.h === hr;
                             });
                             if (dayClasses.length > 0) {
                                 dayClasses.forEach(function (c, idx) {
                                     if (idx > 0) html += '<hr>';
-                                    
+
                                     // Resaltado para clases quincenales en el PDF
                                     var divStyle = '';
                                     var titleText = '';
@@ -2349,7 +2354,7 @@
                                         divStyle = 'background-color: #fff3cd; border: 1px dashed #ffc107; padding: 4px; border-radius: 4px; -webkit-print-color-adjust: exact; print-color-adjust: exact;';
                                         titleText = ' <span style="color: #d97706; font-weight: bold;">[Quincenal]</span>';
                                     }
-                                    
+
                                     html += '<div style="' + divStyle + '">';
                                     html += '<strong style="font-size:11pt;">' + E(c.n) + (c.g ? ' (' + c.g + ')' : '') + titleText + '</strong>';
                                     html += '<div style="margin-top:4px; font-size:9pt;"><b>Lab:</b> ' + c.l + '</div>';
@@ -2365,9 +2370,9 @@
                     });
                 }
                 html += '</tbody></table>';
-                printArea.innerHTML = html; 
-                document.body.appendChild(printArea); 
-                window.print(); 
+                printArea.innerHTML = html;
+                document.body.appendChild(printArea);
+                window.print();
                 document.body.removeChild(printArea);
             });
             RVRender(yr, mo, rvl); checkNextButton(yr, mo)
@@ -2375,38 +2380,39 @@
         function RVRender(yr, mo, fl) {
             var mn = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
             document.getElementById('rvTitle').textContent = mn[mo] + ' ' + yr;
-            var fd = new Date(yr, mo, 1).getDay(), 
-            dim = new Date(yr, mo + 1, 0).getDate(), 
-            sd = fd === 0 ? 6 : fd - 1;
+            var fd = new Date(yr, mo, 1).getDay(),
+                dim = new Date(yr, mo + 1, 0).getDate(),
+                sd = fd === 0 ? 6 : fd - 1;
             var dayN = ['Lun', 'Mar', 'Mie', 'Jue', 'Vie', 'Sab', 'Dom'], d2i = { Lunes: 0, Martes: 1, Miercoles: 2, Jueves: 3, Viernes: 4, Sabado: 5 };
             var h = '<table style="width:100%;border-collapse:collapse;table-layout:fixed">'; h += '<thead><tr>'; dayN.forEach(function (dn) { h += '<th class="sh" style="text-align:center">' + dn + '</th>' }); h += '</tr></thead><tbody><tr>';
-            for (var i = 0; i < sd; i++) { 
-                h += '<td style="padding:8px;min-height:90px;background:rgba(17,24,39,.2);border-bottom:1px solid rgba(37,48,69,.4)"></td>' 
+            for (var i = 0; i < sd; i++) {
+                h += '<td style="padding:8px;min-height:90px;background:rgba(17,24,39,.2);border-bottom:1px solid rgba(37,48,69,.4)"></td>'
             }
             for (var d = 1; d <= dim; d++) {
-                var dt = new Date(yr, mo, d), 
-                di = dt.getDay(), 
-                dni = di === 0 ? 6 : di - 1, 
-                isW = dni >= 5, 
-                isT = dt.toDateString() === new Date().toDateString();
-                var cls = CD.filter(function (c) { 
-                    if (fl && c.l !== fl) return false; 
-                    var ci = d2i[c.d]; 
-                    if (ci === undefined || ci !== dni) return false; return true 
+                var dt = new Date(yr, mo, d),
+                    di = dt.getDay(),
+                    dni = di === 0 ? 6 : di - 1,
+                    isW = dni >= 5,
+                    isT = dt.toDateString() === new Date().toDateString();
+                var cls = CD.filter(function (c) {
+                    if (fl && c.l !== fl) return false;
+                    var ci = d2i[c.d];
+                    if (ci === undefined || ci !== dni) return false; return true
                 })
-                .sort(function (a, b) { return H2M(a.h) - H2M(b.h) 
-                });
+                    .sort(function (a, b) {
+                        return H2M(a.h) - H2M(b.h)
+                    });
                 var tdStyle = 'padding:6px;min-height:90px;border-bottom:1px solid rgba(37,48,69,.4);';
-                if (isT) tdStyle += 'background:rgba(16,185,129,.06);border-left:2px solid #10b981;'; 
-                else if (isW) tdStyle += 'background:rgba(17,24,39,.15);'; 
+                if (isT) tdStyle += 'background:rgba(16,185,129,.06);border-left:2px solid #10b981;';
+                else if (isW) tdStyle += 'background:rgba(17,24,39,.15);';
                 else tdStyle += 'background:rgba(17,24,39,.3);';
                 h += '<td style="' + tdStyle + '">';
                 h += '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px"><span style="font-size:12px;font-weight:700;' + (isT ? 'color:#10b981' : 'color:#e8edf5') + '">' + d + '</span>' + (cls.length ? '<span style="font-size:9px;color:#546478">' + cls.length + '</span>' : '') + '</div>';
-                
+
                 cls.forEach(function (c) {
-                    var progs = c.pr && c.pr.length > 0 ? c.pr.join(', ') : '-'; 
-                    var stud = c.s > 0 ? c.s : '-'; 
-                    
+                    var progs = c.pr && c.pr.length > 0 ? c.pr.join(', ') : '-';
+                    var stud = c.s > 0 ? c.s : '-';
+
                     // Lógica para resaltar quincenales en el calendario
                     var isBw = c.bw;
                     var isActiveBw = isClassActiveThisWeek(c);
@@ -2414,25 +2420,25 @@
                     var txtColor = LC[c.l].d;
                     var borderColor = LC[c.l].d;
                     var extraLabel = '';
-                    
+
                     if (isBw) {
                         if (isActiveBw) {
                             extraLabel = ' (Q)';
-                            bgColor = 'rgba(245, 158, 11, 0.2)'; 
-                            txtColor = '#f59e0b'; 
+                            bgColor = 'rgba(245, 158, 11, 0.2)';
+                            txtColor = '#f59e0b';
                             borderColor = '#f59e0b';
                         } else {
-                            bgColor = 'rgba(84, 100, 120, 0.15)'; 
-                            txtColor = '#546478'; 
+                            bgColor = 'rgba(84, 100, 120, 0.15)';
+                            txtColor = '#546478';
                             borderColor = '#546478';
                         }
                     }
-                    
+
                     var screenText = c.h.substring(0, 7) + ' ' + c.n;
                     if (isBw && !isActiveBw) {
-                        screenText = c.h.substring(0, 7) + ' (Inactiva) ' + c.n; 
+                        screenText = c.h.substring(0, 7) + ' (Inactiva) ' + c.n;
                     }
-                    
+
                     var printHTML = '<div class="rv-event-print"><strong>' + E(c.h) + ' - ' + E(c.n) + (isBw ? ' (Quincenal)' : '') + '</strong><br>Prof: ' + E(c.p) + '<br>Est: ' + stud + '<br>Lab: ' + E(c.l) + '<br>Prog: ' + E(progs) + '</div>';
                     h += '<div class="rounded rv-event" style="border-radius:4px;padding:2px 4px;margin-bottom:2px;font-size:10px;line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;cursor:pointer;background:' + bgColor + ';color:' + txtColor + ';border-left:2px solid ' + borderColor + '" title="' + E(c.p) + ' - ' + c.h + '"><span class="rv-event-screen">' + screenText + extraLabel + '</span>' + printHTML + '</div>'
                 });
@@ -2453,8 +2459,8 @@
                 return true
             })
                 .sort(function (a, b) {
-                    var order = { 
-                        Lunes: 1, Martes: 2, Miercoles: 3, Jueves: 4, Viernes: 5, Sabado: 6 
+                    var order = {
+                        Lunes: 1, Martes: 2, Miercoles: 3, Jueves: 4, Viernes: 5, Sabado: 6
                     };
                     if (order[a.d] !== order[b.d]) return order[a.d] - order[b.d];
                     return H2M(a.h) - H2M(b.h)
